@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+coverage
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+storage
+public/uploads/products/*
+!public/uploads/products/.gitkeep
+
+*.log
+.DS_Store
