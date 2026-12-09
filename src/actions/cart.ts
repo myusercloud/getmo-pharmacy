@@ -8,6 +8,7 @@ import {
   removeCartLine,
   resolveCart,
   updateCartLine,
+  writeCartLines,
 } from "@/lib/cart";
 import { clampQty } from "@/lib/money";
 
@@ -39,6 +40,12 @@ export async function addToCartAction(
   if ("error" in check) return { ok: false, message: check.error ?? "This product is unavailable." };
 
   const lines = await addToCartLine(check.product.id, check.qty);
+  // Never let a line exceed live stock (including previously added quantity).
+  const line = lines.find((l) => l.productId === check.product.id);
+  if (line && line.quantity > check.product.stockQuantity) {
+    line.quantity = check.product.stockQuantity;
+    await writeCartLines(lines);
+  }
   const cart = await resolveCart(lines);
   revalidatePath("/", "layout");
   return { ok: true, message: `${check.product.name} added to cart.`, count: cart.count };

@@ -14,11 +14,14 @@ export default async function AdminOrdersPage({
   searchParams: Promise<{ status?: string; payment?: string; q?: string }>;
 }) {
   const { status, payment, q } = await searchParams;
+  const validStatus = status && status in ORDER_STATUS_META ? status : undefined;
+  const validPayment =
+    payment && payment in PAYMENT_STATUS_META ? payment : undefined;
 
   const orders = await prisma.order.findMany({
     where: {
-      ...(status ? { status: status as never } : {}),
-      ...(payment ? { paymentStatus: payment as never } : {}),
+      ...(validStatus ? { status: validStatus as never } : {}),
+      ...(validPayment ? { paymentStatus: validPayment as never } : {}),
       ...(q
         ? {
             OR: [
