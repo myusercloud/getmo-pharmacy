@@ -4,6 +4,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import type { Role, User } from "@prisma/client";
 import { prisma } from "@/lib/db";
+import { roleCan, type Permission } from "@/lib/rbac";
 import {
   SESSION_COOKIE,
   createSessionToken,
@@ -86,5 +87,13 @@ export async function requireStaff() {
   const user = await getCurrentUser();
   if (!user) throw new AuthError("Sign in required.", 401);
   if (!isStaff(user.role)) throw new AuthError("Forbidden.", 403);
+  return user;
+}
+
+export async function requirePermission(permission: Permission) {
+  const user = await requireStaff();
+  if (!roleCan(user.role, permission)) {
+    throw new AuthError("You do not have permission to perform this action.", 403);
+  }
   return user;
 }

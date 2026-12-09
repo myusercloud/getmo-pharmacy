@@ -22,7 +22,6 @@ import { prisma } from "@/lib/db";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ProductCard, type ProductCardData } from "@/components/shop/product-card";
-import { getSettings } from "@/lib/settings";
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +32,7 @@ const productInclude = {
 };
 
 export default async function HomePage() {
-  const [categories, featured, bestSellers, offers, posts, reviews, settings] =
+  const [categories, featured, bestSellers, offers, posts, reviews] =
     await Promise.all([
       prisma.category.findMany({
         where: { isActive: true },
@@ -75,7 +74,6 @@ export default async function HomePage() {
         take: 3,
         include: { product: { select: { name: true, slug: true } } },
       }),
-      getSettings(),
     ]);
 
   const featuredData = featured as unknown as ProductCardData[];

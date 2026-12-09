@@ -92,8 +92,9 @@ export async function createOrder(
   input: CheckoutInput,
   userId: string | null,
   userEmail?: string,
+  cartOverride?: ResolvedCart,
 ): Promise<CreateOrderResult> {
-  const cart = await resolveCart();
+  const cart = cartOverride ?? (await resolveCart());
   if (cart.items.length === 0) {
     throw new CheckoutError("Your cart is empty.");
   }
@@ -223,7 +224,12 @@ export async function createOrder(
           },
           payments: {
             create: {
-              provider: input.paymentMethod === "MPESA" ? "MPESA" : "CARD",
+              provider:
+                input.paymentMethod === "MPESA"
+                  ? "MPESA"
+                  : input.paymentMethod === "CARD"
+                    ? "CARD"
+                    : "CASH",
               method: input.paymentMethod,
               amount: total,
               status: "INITIATED",

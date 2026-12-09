@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { SlidersHorizontal, X } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 type Facets = {
   brands: { name: string; slug: string }[];

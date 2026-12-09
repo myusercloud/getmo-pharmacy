@@ -102,6 +102,11 @@ export default async function OrderSuccessPage({
           </div>
         )}
 
+        <OrderStatusPoller
+          orderNumber={order.orderNumber}
+          paymentStatus={order.paymentStatus}
+        />
+
         <div className="mt-6 grid gap-3 sm:grid-cols-3">
           {[
             { icon: Package, label: "Order status", value: order.status.replaceAll("_", " ") },

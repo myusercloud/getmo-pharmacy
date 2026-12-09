@@ -39,7 +39,7 @@ export async function sendEmail({
   if (!process.env.SMTP_HOST) {
     // No provider configured — log so flows remain observable in development.
     console.info(
-      `[email:skipped] to=${to} subject="${subject}" from=${siteConfig.supportEmail}`,
+      `[email:skipped] to=${to} subject="${subject}" from=${siteConfig.supportEmail} preview="${text.slice(0, 80)}"`,
     );
     return { delivered: false as const };
   }
