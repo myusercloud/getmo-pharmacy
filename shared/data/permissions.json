@@ -1,0 +1,100 @@
+{
+  "permissions": {
+    "dashboard:read": "View admin dashboard",
+    "products:read": "View products and inventory",
+    "products:write": "Create, edit and archive products",
+    "categories:write": "Manage categories and brands",
+    "inventory:write": "Adjust stock and view inventory levels",
+    "orders:read": "View orders",
+    "orders:write": "Update order status and fulfilment",
+    "transactions:read": "View payment transactions",
+    "refunds:write": "Process refunds",
+    "customers:read": "View customer accounts",
+    "prescriptions:read": "View prescription submissions",
+    "prescriptions:review": "Approve or reject prescriptions",
+    "coupons:write": "Manage promotional codes",
+    "content:write": "Manage website content and blog",
+    "users:manage": "Manage staff users, roles and permissions",
+    "settings:manage": "Manage site settings",
+    "audit:read": "View audit logs"
+  },
+  "roles": {
+    "CUSTOMER": {
+      "label": "Customer",
+      "permissions": []
+    },
+    "SUPER_ADMIN": {
+      "label": "Super Admin",
+      "permissions": [
+        "dashboard:read",
+        "products:read",
+        "products:write",
+        "categories:write",
+        "inventory:write",
+        "orders:read",
+        "orders:write",
+        "transactions:read",
+        "refunds:write",
+        "customers:read",
+        "prescriptions:read",
+        "prescriptions:review",
+        "coupons:write",
+        "content:write",
+        "users:manage",
+        "settings:manage",
+        "audit:read"
+      ]
+    },
+    "ADMIN": {
+      "label": "Administrator",
+      "permissions": [
+        "dashboard:read",
+        "products:read",
+        "products:write",
+        "categories:write",
+        "inventory:write",
+        "orders:read",
+        "orders:write",
+        "transactions:read",
+        "refunds:write",
+        "customers:read",
+        "prescriptions:read",
+        "coupons:write",
+        "content:write",
+        "audit:read"
+      ]
+    },
+    "PHARMACIST": {
+      "label": "Pharmacist",
+      "permissions": [
+        "dashboard:read",
+        "products:read",
+        "orders:read",
+        "prescriptions:read",
+        "prescriptions:review"
+      ]
+    },
+    "ORDER_MANAGER": {
+      "label": "Order Manager",
+      "permissions": [
+        "dashboard:read",
+        "products:read",
+        "orders:read",
+        "orders:write",
+        "transactions:read",
+        "customers:read",
+        "prescriptions:read"
+      ]
+    },
+    "INVENTORY_MANAGER": {
+      "label": "Inventory Manager",
+      "permissions": [
+        "dashboard:read",
+        "products:read",
+        "products:write",
+        "categories:write",
+        "inventory:write"
+      ]
+    }
+  }
+}

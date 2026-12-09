@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: getmo-pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-getmo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-getmo_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-getmo}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - getmo_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-getmo}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  getmo_pgdata:

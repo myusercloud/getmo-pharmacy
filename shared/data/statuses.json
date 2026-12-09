@@ -1,0 +1,96 @@
+{
+  "order": {
+    "PENDING": {
+      "label": "Pending",
+      "variant": "warning"
+    },
+    "CONFIRMED": {
+      "label": "Confirmed",
+      "variant": "brand"
+    },
+    "PROCESSING": {
+      "label": "Processing",
+      "variant": "brand"
+    },
+    "READY_FOR_DISPATCH": {
+      "label": "Ready for dispatch",
+      "variant": "accent"
+    },
+    "DISPATCHED": {
+      "label": "Dispatched",
+      "variant": "accent"
+    },
+    "DELIVERED": {
+      "label": "Delivered",
+      "variant": "success"
+    },
+    "CANCELLED": {
+      "label": "Cancelled",
+      "variant": "danger"
+    },
+    "RETURNED": {
+      "label": "Returned",
+      "variant": "danger"
+    }
+  },
+  "payment": {
+    "PENDING": {
+      "label": "Pending",
+      "variant": "warning"
+    },
+    "PAID": {
+      "label": "Paid",
+      "variant": "success"
+    },
+    "FAILED": {
+      "label": "Failed",
+      "variant": "danger"
+    },
+    "REFUNDED": {
+      "label": "Refunded",
+      "variant": "default"
+    },
+    "PARTIALLY_REFUNDED": {
+      "label": "Partially refunded",
+      "variant": "default"
+    },
+    "INITIATED": {
+      "label": "Initiated",
+      "variant": "warning"
+    },
+    "SUCCESSFUL": {
+      "label": "Successful",
+      "variant": "success"
+    },
+    "CANCELLED": {
+      "label": "Cancelled",
+      "variant": "danger"
+    }
+  },
+  "prescription": {
+    "SUBMITTED": {
+      "label": "Submitted",
+      "variant": "warning"
+    },
+    "UNDER_REVIEW": {
+      "label": "Under review",
+      "variant": "brand"
+    },
+    "ADDITIONAL_INFO_REQUIRED": {
+      "label": "More info required",
+      "variant": "warning"
+    },
+    "APPROVED": {
+      "label": "Approved",
+      "variant": "success"
+    },
+    "REJECTED": {
+      "label": "Rejected",
+      "variant": "danger"
+    },
+    "EXPIRED": {
+      "label": "Expired",
+      "variant": "default"
+    }
+  }
+}

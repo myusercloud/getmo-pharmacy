@@ -1,0 +1,40 @@
+# Full-stack stack: PostgreSQL + the Next.js service.
+# Prerequisites:
+#   cp ../frontend/.env.example ../frontend/.env   # set AUTH_SECRET etc.
+#   docker compose -f infra/docker-compose.yml up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: getmo-stack-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: getmo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-getmo_dev_password}
+      POSTGRES_DB: getmo
+    volumes:
+      - getmo_stack_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U getmo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: ../frontend
+      dockerfile: ../infra/Dockerfile
+    container_name: getmo-stack-app
+    restart: unless-stopped
+    env_file:
+      - ../frontend/.env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://getmo:${POSTGRES_PASSWORD:-getmo_dev_password}@db:5432/getmo?schema=public
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  getmo_stack_pgdata:

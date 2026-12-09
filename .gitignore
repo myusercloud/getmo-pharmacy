@@ -1,17 +1,23 @@
+# Dependencies
 node_modules
+
+# Build output
 .next
 out
+coverage
+*.tsbuildinfo
+
+# Environment / secrets
 .env
-.env*.local
-/storage
+.env.*
 !.env.example
+
+# Local runtime data
+storage
+public/uploads/products/*
+!public/uploads/products/.gitkeep
+database/backups
+
+# Logs / OS
 *.log
 .DS_Store
-coverage
-playwright-report
-test-results
-
-tsconfig.tsbuildinfo
-
-/public/uploads/products/*
-!/public/uploads/products/.gitkeep
