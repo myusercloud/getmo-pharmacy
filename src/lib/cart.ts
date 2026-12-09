@@ -13,6 +13,7 @@ export type ResolvedCartItem = {
   productId: string;
   slug: string;
   name: string;
+  sku: string;
   image: string | null;
   price: number;
   compareAtPrice: number | null;
@@ -126,6 +127,7 @@ export async function resolveCart(lines?: CartLine[]): Promise<ResolvedCart> {
       productId: p.id,
       slug: p.slug,
       name: p.name,
+      sku: p.sku,
       image: p.images[0]?.url ?? null,
       price,
       compareAtPrice: p.compareAtPrice ? Number(p.compareAtPrice) : null,
