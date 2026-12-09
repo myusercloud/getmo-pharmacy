@@ -67,10 +67,43 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Pharmacy",
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  telephone: siteConfig.supportPhone,
+  email: siteConfig.supportEmail,
+  priceRange: "$$",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: siteConfig.address.locality,
+    addressRegion: siteConfig.address.region,
+    addressCountry: siteConfig.address.country,
+  },
+  areaServed: { "@type": "Country", name: "Kenya" },
+  currenciesAccepted: "KES",
+  paymentAccepted: "M-Pesa, Cash",
+  openingHours: "Mo-Sa 08:00-20:00",
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-KE" className={`${manrope.variable} ${fraunces.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+        >
+          Skip to content
+        </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

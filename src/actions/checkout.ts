@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { getCurrentUser } from "@/lib/auth";
 import { clearCart, resolveCart } from "@/lib/cart";
 import { checkoutSchema } from "@/lib/validations";
@@ -39,6 +39,14 @@ export async function placeOrderAction(
 
   try {
     const result = await createOrder(parsed.data, user?.id ?? null, user?.email);
+    const store = await cookies();
+    store.set("getmo_last_order", result.orderNumber, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 3,
+    });
     await clearCart();
     revalidatePath("/", "layout");
     redirect(`/checkout/success/${result.orderNumber}`);

@@ -48,7 +48,7 @@ export default async function ShopLayout({
         cartCount={cartCount}
       />
 
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
       <SiteFooter />
       <WhatsAppFloat />
     </div>
