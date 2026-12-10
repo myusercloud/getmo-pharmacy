@@ -1,0 +1,68 @@
+name: Deploy frontend
+
+on:
+  push:
+    branches: [staging, production]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Skip when token is not configured
+        if: env.VERCEL_TOKEN == ''
+        run: echo "::notice::Add the VERCEL_TOKEN repository secret to enable automatic deploys (Vercel → Account Settings → Tokens)."
+
+      - uses: actions/checkout@v4
+        if: env.VERCEL_TOKEN != ''
+
+      - uses: actions/setup-node@v4
+        if: env.VERCEL_TOKEN != ''
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        if: env.VERCEL_TOKEN != ''
+        run: npm ci
+
+      - name: Select Vercel project
+        if: env.VERCEL_TOKEN != ''
+        run: |
+          if [ "${GITHUB_REF_NAME}" = "production" ]; then
+            echo "VERCEL_PROJECT_ID=${{ secrets.VERCEL_PROJECT_ID_PROD }}" >> "$GITHUB_ENV"
+          else
+            echo "VERCEL_PROJECT_ID=${{ secrets.VERCEL_PROJECT_ID_STAGING }}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Generate Prisma client
+        if: env.VERCEL_TOKEN != ''
+        run: npx prisma generate
+
+      - name: Pull Vercel environment
+        if: env.VERCEL_TOKEN != ''
+        run: npx --yes vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Apply database migrations
+        if: env.VERCEL_TOKEN != ''
+        run: |
+          set -a
+          . ./.vercel/.env.production.local
+          set +a
+          DATABASE_URL="${DATABASE_URL_UNPOOLED:-$DATABASE_URL}" npx prisma migrate deploy
+
+      - name: Build
+        if: env.VERCEL_TOKEN != ''
+        run: npx --yes vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Deploy
+        if: env.VERCEL_TOKEN != ''
+        run: npx --yes vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

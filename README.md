@@ -15,6 +15,16 @@ This is a **monorepo of services**, each in its own folder and independently pub
 
 > **Why the backend lives in `frontend/`:** the app is built on Next.js App Router with React Server Components, Server Actions and Route Handlers. That is a single deployable full-stack service — authentication, business logic, Prisma data access and M-Pesa callbacks all run server-side in the same runtime as the UI. Keeping it together avoids rewriting every server page/action to call a remote API. The other services (database tooling, shared contracts, docs, infra) are fully separated.
 
+## Live environments
+
+| Branch | Environment | URL |
+|---|---|---|
+| `production` | Main site (Vercel `getmo-production`) | https://frontend-beta-woad-31.vercel.app |
+| `staging` | Testing (Vercel `getmo-staging`, seeded demo data) | https://getmo-staging.vercel.app |
+| `dev` | Local development | `http://localhost:3000` |
+
+Staging is fully seeded and verified with an end-to-end browser test. Production starts with an empty database — create the first Super Admin and populate the catalogue when ready (see `docs/OPERATIONS.md`).
+
 ## Quick start
 
 ```bash

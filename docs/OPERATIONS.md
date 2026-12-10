@@ -28,6 +28,28 @@ The root `package.json` delegates to the `frontend` workspace.
 | Inventory Manager | `inventory@getmohomecare.local` | `Stock@12345` |
 | Customer | `customer@example.com` | `Customer@12345` |
 
+## Live environments (Vercel)
+
+| Branch | Vercel project | URL | Database |
+|---|---|---|---|
+| `production` | `getmo-production` | https://frontend-beta-woad-31.vercel.app | Neon `getmo-db` (empty — populate via admin) |
+| `staging` | `getmo-staging` | https://getmo-staging.vercel.app | Neon `getmo-db-staging` (seeded demo data) |
+| `dev` | — | local / preview only | — |
+
+Owner: Vercel team `am-ce` (account `ezekielmaina2004-4608`).
+
+### Automatic branch deploys
+A GitHub Actions workflow (`.github/workflows/deploy.yml` in the `getmo-frontend` repo) deploys on push to `staging` and `production`, applies Prisma migrations, then builds and deploys.
+
+It requires one repository secret: **`VERCEL_TOKEN`** (Vercel → Account Settings → Tokens). The org and project IDs are already configured. Until the token is added the workflow exits with a notice instead of failing. Alternatively, connect GitHub in the Vercel dashboard (Project → Settings → Git) and set the production branch to `production`.
+
+### Manual deploy
+```bash
+cd frontend
+npx --yes vercel deploy -p getmo-staging --prod --yes      # staging
+npx --yes vercel deploy -p getmo-production --prod --yes   # production
+```
+
 ## Production deploy
 1. Provision PostgreSQL (see `database/README.md`) and run `npm run db:deploy`.
 2. Set environment variables from `frontend/.env.example` in the host.

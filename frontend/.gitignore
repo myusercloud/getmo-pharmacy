@@ -14,3 +14,9 @@ public/uploads/products/*
 
 *.log
 .DS_Store
+.vercel
+.env*
+
+# Vercel local link
+.vercel
+.env*.local
