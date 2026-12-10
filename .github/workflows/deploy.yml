@@ -3,6 +3,9 @@ name: Deploy frontend
 on:
   push:
     branches: [staging, production]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 concurrency:
@@ -16,6 +19,9 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_TELEMETRY_DISABLED: "1"
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - name: Skip when token is not configured
         if: env.VERCEL_TOKEN == ''
@@ -29,6 +35,7 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
         if: env.VERCEL_TOKEN != ''

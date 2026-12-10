@@ -2,7 +2,7 @@
 
 Production-oriented online pharmacy for **Getmo Homecare** (Kenya) — medicines, wellness and home healthcare with M-Pesa payments and pharmacist prescription verification.
 
-This is a **monorepo of services**, each in its own folder and independently publishable as a Git repository.
+This is a **single repository** organized into clear service folders, so there is one source of truth and no mirrored repos to keep in sync.
 
 ```
 .
@@ -85,13 +85,10 @@ Browser E2E (requires Chrome + a running server): `npm run test:e2e`.
 
 Full details in [frontend/README.md](frontend/README.md).
 
-## Git / repositories
-The umbrella repository is `github.com/myusercloud/getmo-pharmacy`. Each service folder mirrors to its own repository:
+## Git / repository
 
-- `getmo-frontend`
-- `getmo-database`
-- `getmo-shared`
-- `getmo-docs`
-- `getmo-infra`
+Everything lives in one repository: **`github.com/myusercloud/getmo-pharmacy`**. The service folders inside it are the source of truth; there are no mirrored per-service repositories to keep in sync.
+
+The earlier per-service mirror repos (`getmo-frontend`, `getmo-database`, `getmo-shared`, `getmo-docs`, `getmo-infra`) have been archived on GitHub to remove duplication. Their history remains available for reference.
 
 © Getmo Homecare.

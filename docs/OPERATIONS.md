@@ -41,7 +41,7 @@ Owner: Vercel account `myusercloud` (team `myuserclouds-projects`). Hosted stora
 > Older deployments under a previous Vercel account are superseded. Use the URLs above.
 
 ### Automatic branch deploys (requires one secret)
-A GitHub Actions workflow (`.github/workflows/deploy.yml` in the `getmo-frontend` repo) deploys on push to `staging` and `production`, applies Prisma migrations, then builds and deploys.
+A GitHub Actions workflow (`.github/workflows/deploy.yml` in the **`getmo-pharmacy`** repo) deploys on push to `staging` and `production`, applies Prisma migrations, then builds and deploys the `frontend/` folder.
 
 It requires one repository secret: **`VERCEL_TOKEN`** (Vercel → Account Settings → Tokens). The org and project IDs are already configured. Until the token is added the workflow exits with a notice instead of failing. Alternatively, connect GitHub in the Vercel dashboard (Project → Settings → Git) and set the production branch to `production`.
 
