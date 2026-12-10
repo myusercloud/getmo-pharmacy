@@ -3,6 +3,7 @@ import { randomUUID } from "crypto";
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { requirePermission, AuthError } from "@/lib/auth";
+import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,16 @@ export async function POST(request: Request) {
   }
 
   const bytes = Buffer.from(await file.arrayBuffer());
+
+  // Serverless/Vercel filesystems are read-only — store in PostgreSQL and
+  // serve through the public product-file route when using the DB driver.
+  if (["database", "db"].includes((process.env.STORAGE_DRIVER || "local").toLowerCase())) {
+    const blob = await prisma.publicFile.create({
+      data: { data: new Uint8Array(bytes), mimeType: file.type, size: bytes.byteLength },
+    });
+    return NextResponse.json({ url: `/api/files/products/${blob.id}` });
+  }
+
   const name = `${randomUUID()}.${ext}`;
   const dir = path.join(process.cwd(), "public", "uploads", "products");
   await mkdir(dir, { recursive: true });

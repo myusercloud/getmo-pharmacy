@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "crypto";
 import { mkdir, writeFile, readFile, unlink } from "fs/promises";
 import path from "path";
+import { prisma } from "@/lib/db";
 
 export type StoredFile = {
   key: string;
@@ -48,6 +49,13 @@ export async function savePrivateFile(
   if (data.byteLength > MAX_UPLOAD_BYTES) {
     throw new Error("File is too large. Maximum size is 8MB.");
   }
+  if (driver() === "database" || driver() === "db") {
+    const blob = await prisma.privateFile.create({
+      data: { data: new Uint8Array(data), mimeType, size: data.byteLength },
+    });
+    return { key: `db:${blob.id}`, size: data.byteLength, mimeType };
+  }
+
   const key = `${prefix}/${new Date().getUTCFullYear()}/${randomUUID()}.${safeExt(mimeType)}`;
 
   if (driver() === "s3") {
@@ -83,6 +91,14 @@ export async function savePrivateFile(
 
 export async function readPrivateFile(key: string) {
   // Prevent path traversal.
+  if (key.startsWith("db:")) {
+    const file = await prisma.privateFile.findUnique({
+      where: { id: key.slice(3) },
+    });
+    if (!file) throw new Error("File not found.");
+    return Buffer.from(file.data);
+  }
+
   const normalized = path.normalize(key);
   if (normalized.startsWith("..") || path.isAbsolute(normalized)) {
     throw new Error("Invalid storage key.");
@@ -113,6 +129,10 @@ export async function readPrivateFile(key: string) {
 }
 
 export async function deletePrivateFile(key: string) {
+  if (key.startsWith("db:")) {
+    await prisma.privateFile.deleteMany({ where: { id: key.slice(3) } });
+    return;
+  }
   const normalized = path.normalize(key);
   if (normalized.startsWith("..") || path.isAbsolute(normalized)) return;
   if (driver() === "s3") {

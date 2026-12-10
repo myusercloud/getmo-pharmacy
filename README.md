@@ -23,7 +23,9 @@ This is a **monorepo of services**, each in its own folder and independently pub
 | `staging` | Testing (Vercel `getmo-staging`, seeded demo data) | https://getmo-staging.vercel.app |
 | `dev` | Local development | `http://localhost:3000` |
 
-Staging is fully seeded and verified with an end-to-end browser test. Production starts with an empty database — create the first Super Admin and populate the catalogue when ready (see `docs/OPERATIONS.md`).
+Staging is fully seeded and verified with end-to-end browser tests (registration, cart, checkout, admin, prescription upload, private file serving, product image upload). Production starts with an empty database — create the first Super Admin and populate the catalogue when ready (see `docs/OPERATIONS.md`).
+
+Prescriptions and uploaded product images are stored in PostgreSQL (`STORAGE_DRIVER=database`) on the Vercel deployments because serverless filesystems are read-only; S3 remains supported for production-scale storage.
 
 ## Quick start
 
@@ -77,7 +79,7 @@ Browser E2E (requires Chrome + a running server): `npm run test:e2e`.
 
 ## External services (configure before go-live)
 - **M-Pesa Daraja** — set `MPESA_MODE` + credentials + public callback URL. Default is `mock` (no real charge).
-- **Object storage** — private S3 bucket for prescriptions.
+- **Object storage** — optional S3; the hosted deployments currently use database-backed private/public storage.
 - **Email/SMS** — SMTP/provider; logs when unset.
 - **Cards** — not enabled (no gateway); no fake card success.
 

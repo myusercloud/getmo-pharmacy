@@ -346,7 +346,7 @@ Test every feature below in order. Each item lists **where**, **steps** and **ex
 - [ ] **Real M-Pesa** requires production credentials + public callback URL (currently `mock`).
 - [ ] **Card payments** disabled (no gateway configured) — UI says so.
 - [ ] **Email/SMS** logs to server until SMTP/provider configured (password reset link prints only in dev).
-- [ ] **S3** not configured — prescriptions use private local storage.
+- [ ] **Object storage** — hosted staging/production use database-backed storage (`STORAGE_DRIVER=database`); local dev uses `storage/private`. S3 is optional for scale.
 - [ ] **Refund reversal** requires provider action; the app records requests only.
 - [ ] **Rate limiting** is in-memory (single instance).
-- [ ] **Product image uploads** use local disk (configure S3/CDN for serverless).
+- [ ] **Product image uploads** use local disk in dev and database storage on the hosted deployments (S3/CDN recommended for scale).

@@ -36,9 +36,9 @@ The root `package.json` delegates to the `frontend` workspace.
 | `staging` | `getmo-staging` | https://getmo-staging.vercel.app | Neon `getmo-db-staging` (seeded demo data) |
 | `dev` | — | local / preview only | — |
 
-Owner: Vercel team `am-ce` (account `ezekielmaina2004-4608`).
+Owner: Vercel team `am-ce` (account `ezekielmaina2004-4608`). Hosted storage uses `STORAGE_DRIVER=database` (prescriptions + product images in PostgreSQL) because the serverless filesystem is read-only. Set S3 credentials and `STORAGE_DRIVER=s3` for object storage at scale.
 
-### Automatic branch deploys
+### Automatic branch deploys (requires one secret)
 A GitHub Actions workflow (`.github/workflows/deploy.yml` in the `getmo-frontend` repo) deploys on push to `staging` and `production`, applies Prisma migrations, then builds and deploys.
 
 It requires one repository secret: **`VERCEL_TOKEN`** (Vercel → Account Settings → Tokens). The org and project IDs are already configured. Until the token is added the workflow exits with a notice instead of failing. Alternatively, connect GitHub in the Vercel dashboard (Project → Settings → Git) and set the production branch to `production`.

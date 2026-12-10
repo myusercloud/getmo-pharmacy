@@ -627,3 +627,19 @@ model NewsletterSubscriber {
   email     String   @unique
   createdAt DateTime @default(now())
 }
+
+model PrivateFile {
+  id        String   @id @default(uuid()) @db.Uuid
+  data      Bytes
+  mimeType  String
+  size      Int
+  createdAt DateTime @default(now())
+}
+
+model PublicFile {
+  id        String   @id @default(uuid()) @db.Uuid
+  data      Bytes
+  mimeType  String
+  size      Int
+  createdAt DateTime @default(now())
+}
