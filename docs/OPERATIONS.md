@@ -32,7 +32,7 @@ The root `package.json` delegates to the `frontend` workspace.
 
 | Branch | Vercel project | URL | Database |
 |---|---|---|---|
-| `production` | `getmo-production` | https://frontend-beta-woad-31.vercel.app | Neon `getmo-db` (empty — populate via admin) |
+| `production` | `getmo-production` | https://getmo-production-am-ce.vercel.app | Neon `getmo-db` (empty — populate via admin) |
 | `staging` | `getmo-staging` | https://getmo-staging.vercel.app | Neon `getmo-db-staging` (seeded demo data) |
 | `dev` | — | local / preview only | — |
 

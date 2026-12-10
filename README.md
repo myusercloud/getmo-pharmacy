@@ -19,7 +19,7 @@ This is a **monorepo of services**, each in its own folder and independently pub
 
 | Branch | Environment | URL |
 |---|---|---|
-| `production` | Main site (Vercel `getmo-production`) | https://frontend-beta-woad-31.vercel.app |
+| `production` | Main site (Vercel `getmo-production`) | https://getmo-production-am-ce.vercel.app |
 | `staging` | Testing (Vercel `getmo-staging`, seeded demo data) | https://getmo-staging.vercel.app |
 | `dev` | Local development | `http://localhost:3000` |
 
