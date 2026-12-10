@@ -172,10 +172,7 @@ export function StaffForm() {
         <div>
           <label className={label}>Role</label>
           <select name="role" className={input}>
-            <option value="ADMIN">Administrator</option>
             <option value="PHARMACIST">Pharmacist</option>
-            <option value="ORDER_MANAGER">Order Manager</option>
-            <option value="INVENTORY_MANAGER">Inventory Manager</option>
             <option value="SUPER_ADMIN">Super Admin</option>
           </select>
         </div>

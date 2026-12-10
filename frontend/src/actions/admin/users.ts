@@ -48,13 +48,7 @@ export async function inviteStaffAction(
   return { success: "Staff account created." };
 }
 
-const ASSIGNABLE_ROLES = [
-  "SUPER_ADMIN",
-  "ADMIN",
-  "PHARMACIST",
-  "ORDER_MANAGER",
-  "INVENTORY_MANAGER",
-] as const;
+const ASSIGNABLE_ROLES = ["SUPER_ADMIN", "PHARMACIST"] as const;
 
 export async function updateStaffAction(
   userId: string,

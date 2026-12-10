@@ -21,8 +21,6 @@ Test every feature below in order. Each item lists **where**, **steps** and **ex
 |---|---|---|
 | Super Admin | `superadmin@getmohomecare.local` | `Admin@12345` |
 | Pharmacist | `pharmacist@getmohomecare.local` | `Pharmacy@12345` |
-| Order Manager | `orders@getmohomecare.local` | `Orders@12345` |
-| Inventory Manager | `inventory@getmohomecare.local` | `Stock@12345` |
 | Customer | `customer@example.com` | `Customer@12345` |
 
 **Useful switches**
@@ -186,13 +184,10 @@ Test every feature below in order. Each item lists **where**, **steps** and **ex
 ## 9. Admin access & RBAC
 
 - [ ] **Unauthenticated** — incognito `/admin`. Expected: redirect to `/login?next=/admin`.
-- [ ] **Customer blocked** — login as customer, open `/admin`. Expected: redirect to login.
+- [ ] **Customer blocked** — login as customer, open `/admin`. Expected: redirected to `/account` (never sees the admin console).
 - [ ] **Super Admin** — sees all nav groups including Staff & roles, Settings, Audit.
-- [ ] **Pharmacist** — only Products (read), Orders, Prescriptions; can review prescriptions; cannot manage users/settings/coupons.
-- [ ] **Order Manager** — Orders (write), Transactions, Customers, Prescriptions (read); cannot edit products/staff.
-- [ ] **Inventory Manager** — Products, Categories & brands, Inventory; cannot see orders/transactions.
-- [ ] **Admin role** — create one in Staff & roles; nav excludes Staff/Settings; includes catalogue, orders, transactions, coupons, content, audit.
-- [ ] **Direct URL permission check** — e.g., pharmacist opens `/admin/users`. Expected: page fails/denies (no users:manage).
+- [ ] **Pharmacist** — near-full access: catalogue, orders, transactions, customers, prescriptions, coupons, content, settings, audit. Cannot open Staff & roles.
+- [ ] **Direct URL permission check** — pharmacist opens `/admin/users`. Expected: redirected to `/admin` (no users:manage).
 
 ---
 
@@ -294,7 +289,7 @@ Test every feature below in order. Each item lists **where**, **steps** and **ex
 
 ## 19. Staff, roles & audit
 
-- [ ] **Create staff** — `/admin/users`; create an ADMIN/PHARMACIST etc.; login works with initial password.
+- [ ] **Create staff** — `/admin/users`; create a PHARMACIST; login works with the initial password.
 - [ ] **Change role** — dropdown updates permissions on next login/navigation.
 - [ ] **Disable/enable** — disabled staff cannot access.
 - [ ] **Self-protection** — cannot change own role; only Super Admin modifies Super Admins.

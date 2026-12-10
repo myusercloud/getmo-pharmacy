@@ -664,13 +664,7 @@ async function main() {
   );
   const permissionByKey = new Map(permissionRecords.map((p) => [p.key, p.id]));
 
-  const staffRoles: Role[] = [
-    "SUPER_ADMIN",
-    "ADMIN",
-    "PHARMACIST",
-    "ORDER_MANAGER",
-    "INVENTORY_MANAGER",
-  ];
+  const staffRoles: Role[] = ["SUPER_ADMIN", "PHARMACIST"];
   for (const role of staffRoles) {
     for (const perm of permissionsForRole(role)) {
       const permissionId = permissionByKey.get(perm);
@@ -686,8 +680,6 @@ async function main() {
   const passwordHashes = {
     superAdmin: await bcrypt.hash("Admin@12345", 12),
     pharmacist: await bcrypt.hash("Pharmacy@12345", 12),
-    orderManager: await bcrypt.hash("Orders@12345", 12),
-    inventory: await bcrypt.hash("Stock@12345", 12),
     customer: await bcrypt.hash("Customer@12345", 12),
   };
 
@@ -706,21 +698,16 @@ async function main() {
       role: "PHARMACIST" as Role,
       passwordHash: passwordHashes.pharmacist,
     },
-    {
-      name: "Brian Order Manager",
-      email: "orders@getmohomecare.local",
-      phone: "0723015508",
-      role: "ORDER_MANAGER" as Role,
-      passwordHash: passwordHashes.orderManager,
-    },
-    {
-      name: "Wanjiku Inventory",
-      email: "inventory@getmohomecare.local",
-      phone: "0723015509",
-      role: "INVENTORY_MANAGER" as Role,
-      passwordHash: passwordHashes.inventory,
-    },
   ];
+
+  // Remove the old demo staff accounts (role consolidation to three roles).
+  await prisma.user.deleteMany({
+    where: {
+      email: {
+        in: ["orders@getmohomecare.local", "inventory@getmohomecare.local"],
+      },
+    },
+  });
 
   const admin = await prisma.user.upsert({
     where: { email: staffUsers[0].email },
@@ -1054,21 +1041,10 @@ async function main() {
   });
 
   console.log("\nSeed complete.");
-  console.log("Demo staff accounts (development only):");
-  for (const u of staffUsers) {
-    console.log(
-      `  ${u.role.padEnd(18)} ${u.email}  /  ${
-        u.role === "SUPER_ADMIN"
-          ? "Admin@12345"
-          : u.role === "PHARMACIST"
-            ? "Pharmacy@12345"
-            : u.role === "ORDER_MANAGER"
-              ? "Orders@12345"
-              : "Stock@12345"
-      }`,
-    );
-  }
-  console.log(`  CUSTOMER           customer@example.com  /  Customer@12345`);
+  console.log("Demo accounts (development/staging only):");
+  console.log("  SUPER_ADMIN  superadmin@getmohomecare.local  /  Admin@12345");
+  console.log("  PHARMACIST   pharmacist@getmohomecare.local  /  Pharmacy@12345");
+  console.log("  CUSTOMER     customer@example.com            /  Customer@12345");
   console.log(`Coupon: ${coupon.code}`);
 }
 

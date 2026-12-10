@@ -12,10 +12,7 @@ datasource db {
 enum Role {
   CUSTOMER
   SUPER_ADMIN
-  ADMIN
   PHARMACIST
-  ORDER_MANAGER
-  INVENTORY_MANAGER
 }
 
 enum OrderStatus {

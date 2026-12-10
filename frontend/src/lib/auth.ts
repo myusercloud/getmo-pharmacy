@@ -13,13 +13,7 @@ import {
   type SessionPayload,
 } from "@/lib/session";
 
-export const STAFF_ROLES: Role[] = [
-  "SUPER_ADMIN",
-  "ADMIN",
-  "PHARMACIST",
-  "ORDER_MANAGER",
-  "INVENTORY_MANAGER",
-];
+export const STAFF_ROLES: Role[] = ["SUPER_ADMIN", "PHARMACIST"];
 
 export function isStaff(role?: Role | null) {
   return !!role && STAFF_ROLES.includes(role);

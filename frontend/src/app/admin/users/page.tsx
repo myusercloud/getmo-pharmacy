@@ -1,3 +1,4 @@
+import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { formatDate } from "@/lib/utils";
@@ -5,18 +6,17 @@ import { Badge } from "@/components/ui/badge";
 import { PageHeader, TableShell, Th, Td } from "@/components/admin/ui";
 import { StaffForm } from "@/components/admin/admin-forms";
 import { StaffControls } from "@/components/admin/admin-controls";
-import { ROLE_LABELS } from "@/lib/rbac";
+import { roleCan, ROLE_LABELS } from "@/lib/rbac";
 
 export const dynamic = "force-dynamic";
 
 export default async function StaffPage() {
-  const [staff, current] = await Promise.all([
-    prisma.user.findMany({
-      where: { role: { not: "CUSTOMER" }, deletedAt: null },
-      orderBy: { createdAt: "asc" },
-    }),
-    getCurrentUser(),
-  ]);
+  const current = await getCurrentUser();
+  if (!current || !roleCan(current.role, "users:manage")) redirect("/admin");
+  const staff = await prisma.user.findMany({
+    where: { role: { not: "CUSTOMER" }, deletedAt: null },
+    orderBy: { createdAt: "asc" },
+  });
 
   return (
     <div>
@@ -44,7 +44,7 @@ export default async function StaffPage() {
             </tbody>
           </TableShell>
           <p className="mt-2 text-[11px] text-ink-400">
-            Roles map to granular permissions. Pharmacists verify prescriptions; Inventory Managers manage stock; only Super Admins manage staff and settings.
+            There are two staff roles: Super Admin and Pharmacist. Pharmacists have near-full operational access; managing staff accounts is reserved for the Super Admin. Customers can never access the admin portal.
           </p>
         </div>
 

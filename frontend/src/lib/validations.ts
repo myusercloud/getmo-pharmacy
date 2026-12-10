@@ -220,13 +220,7 @@ export const staffUserSchema = z.object({
   email: z.string().trim().toLowerCase().email(),
   phone: z.string().trim().optional().or(z.literal("")),
   password: z.string().min(8).max(72).optional().or(z.literal("")),
-  role: z.enum([
-    "SUPER_ADMIN",
-    "ADMIN",
-    "PHARMACIST",
-    "ORDER_MANAGER",
-    "INVENTORY_MANAGER",
-  ]),
+  role: z.enum(["SUPER_ADMIN", "PHARMACIST"]),
   isActive: z.coerce.boolean().optional(),
 });
 

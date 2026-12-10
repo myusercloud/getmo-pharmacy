@@ -7,11 +7,17 @@ export async function middleware(request: NextRequest) {
     const session = await verifySessionToken(
       request.cookies.get(SESSION_COOKIE)?.value,
     );
-    if (!session || session.role === "CUSTOMER") {
+    if (!session) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";
       url.search = "";
       url.searchParams.set("next", pathname);
+      return NextResponse.redirect(url);
+    }
+    if (session.role === "CUSTOMER") {
+      const url = request.nextUrl.clone();
+      url.pathname = "/account";
+      url.search = "";
       return NextResponse.redirect(url);
     }
   }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { formatKES, toMoney, roundMoney, clampQty } from "@/lib/money";
-import { roleCan, permissionsForRole, PERMISSIONS } from "@/lib/rbac";
+import { roleCan, permissionsForRole, PERMISSIONS, ROLE_LABELS } from "@/lib/rbac";
 import { normalizeKenyanPhone, mpesaTimestamp } from "@/lib/mpesa";
 import { registerSchema, checkoutSchema, productSchema } from "@/lib/validations";
 
@@ -26,18 +26,23 @@ describe("rbac", () => {
     const all = Object.keys(PERMISSIONS);
     expect(permissionsForRole("SUPER_ADMIN").sort()).toEqual(all.sort());
   });
-  it("lets pharmacists review prescriptions but not manage users", () => {
+  it("gives pharmacists near-full access but not staff management", () => {
     expect(roleCan("PHARMACIST", "prescriptions:review")).toBe(true);
+    expect(roleCan("PHARMACIST", "products:write")).toBe(true);
+    expect(roleCan("PHARMACIST", "inventory:write")).toBe(true);
+    expect(roleCan("PHARMACIST", "settings:manage")).toBe(true);
     expect(roleCan("PHARMACIST", "users:manage")).toBe(false);
-    expect(roleCan("PHARMACIST", "products:write")).toBe(false);
   });
   it("gives customers no staff permissions", () => {
     expect(permissionsForRole("CUSTOMER")).toHaveLength(0);
     expect(roleCan("CUSTOMER", "orders:read")).toBe(false);
   });
-  it("restricts inventory manager to catalogue and stock", () => {
-    expect(roleCan("INVENTORY_MANAGER", "inventory:write")).toBe(true);
-    expect(roleCan("INVENTORY_MANAGER", "transactions:read")).toBe(false);
+  it("exposes exactly three roles", () => {
+    expect(Object.keys(ROLE_LABELS).sort()).toEqual([
+      "CUSTOMER",
+      "PHARMACIST",
+      "SUPER_ADMIN",
+    ]);
   });
 });
 

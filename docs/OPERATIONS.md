@@ -24,8 +24,6 @@ The root `package.json` delegates to the `frontend` workspace.
 |---|---|---|
 | Super Admin | `superadmin@getmohomecare.local` | `Admin@12345` |
 | Pharmacist | `pharmacist@getmohomecare.local` | `Pharmacy@12345` |
-| Order Manager | `orders@getmohomecare.local` | `Orders@12345` |
-| Inventory Manager | `inventory@getmohomecare.local` | `Stock@12345` |
 | Customer | `customer@example.com` | `Customer@12345` |
 
 ## Live environments (Vercel)

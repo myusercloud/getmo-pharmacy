@@ -52,13 +52,7 @@ export function ReviewModeration({
   );
 }
 
-const ROLE_OPTIONS = [
-  "SUPER_ADMIN",
-  "ADMIN",
-  "PHARMACIST",
-  "ORDER_MANAGER",
-  "INVENTORY_MANAGER",
-] as const;
+const ROLE_OPTIONS = ["SUPER_ADMIN", "PHARMACIST"] as const;
 
 export function StaffControls({
   userId,

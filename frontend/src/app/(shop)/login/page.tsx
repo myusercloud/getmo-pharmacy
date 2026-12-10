@@ -17,7 +17,11 @@ export default async function LoginPage({
   const { next } = await searchParams;
   const user = await getCurrentUser();
   if (user) {
-    redirect(isStaff(user.role) ? "/admin" : next?.startsWith("/") ? next : "/account");
+    const safeNext = next?.startsWith("/") && !next.startsWith("//") ? next : null;
+    if (isStaff(user.role)) {
+      redirect(safeNext?.startsWith("/admin") ? safeNext : "/admin");
+    }
+    redirect(safeNext && !safeNext.startsWith("/admin") ? safeNext : "/account");
   }
 
   return (

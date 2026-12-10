@@ -58,7 +58,7 @@ Next.js (frontend service)
 - Passwords hashed with bcrypt; sessions are signed JWTs in `httpOnly`, `SameSite=Lax` cookies.
 - `/admin` is gated twice: edge middleware (token + non-customer role) and the admin layout (live DB user + `isStaff`).
 - Every admin mutation re-checks a granular permission (`src/lib/rbac.ts`) and writes an `AuditLog`.
-- Staff roles: Super Admin, Administrator, Pharmacist, Order Manager, Inventory Manager.
+- Staff roles: **Super Admin** (everything, including staff management) and **Pharmacist** (near-full operational access, excluding staff account management). Customers cannot access `/admin`.
 
 ## Order lifecycle
 ```

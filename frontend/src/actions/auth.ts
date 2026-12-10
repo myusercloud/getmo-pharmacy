@@ -91,9 +91,8 @@ export async function loginAction(
   await setSessionCookie(user);
 
   const next = safeNext(parsed.data.next);
-  if (next) redirect(next);
-  if (isStaff(user.role)) redirect("/admin");
-  redirect("/account");
+  if (isStaff(user.role)) redirect(next?.startsWith("/admin") ? next : next ?? "/admin");
+  redirect(next && !next.startsWith("/admin") ? next : "/account");
 }
 
 export async function logoutAction() {
