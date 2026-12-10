@@ -2,7 +2,8 @@
 
 Test every feature below in order. Each item lists **where**, **steps** and **expected result**.
 
-> Environment assumed: app running at `http://localhost:3000` (production build), PostgreSQL in Docker (`getmo-pg`), `MPESA_MODE=mock`.
+> **Local:** app at `http://localhost:3000`, PostgreSQL in Docker (`getmo-pg`), `MPESA_MODE=mock`.
+> **Hosted staging:** replace `http://localhost:3000` with **https://getmo-staging.vercel.app** (demo data seeded). The M-Pesa simulator is enabled on staging via `ALLOW_MOCK_CALLBACK=true`; it is disabled on production.
 
 ---
 

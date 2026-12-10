@@ -13,7 +13,11 @@ export const dynamic = "force-dynamic";
  * real Daraja callback. Disabled unless MPESA_MODE=mock and not production.
  */
 export async function POST(request: Request) {
-  if (process.env.NODE_ENV === "production" || getMpesaMode() !== "mock") {
+  const allowMock =
+    getMpesaMode() === "mock" &&
+    (process.env.NODE_ENV !== "production" ||
+      process.env.ALLOW_MOCK_CALLBACK === "true");
+  if (!allowMock) {
     return NextResponse.json({ error: "Not available" }, { status: 404 });
   }
 
