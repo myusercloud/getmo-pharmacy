@@ -48,8 +48,15 @@ try {
     waitUntil: "domcontentloaded",
   });
   await page.locator('button:has-text("Add to cart")').first().click();
-  await page.waitForTimeout(1500);
-  console.log("  ✓ add-to-cart submitted");
+  await page.waitForFunction(
+    () => {
+      const el = document.querySelector('a[href="/cart"]');
+      return !!el && /\d/.test(el.textContent || "");
+    },
+    null,
+    { timeout: 30000 },
+  );
+  console.log("  ✓ cart updated");
 
   log("opening cart and checkout");
   await page.goto(`${baseURL}/cart`, { waitUntil: "networkidle" });
