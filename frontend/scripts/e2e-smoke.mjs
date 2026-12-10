@@ -47,6 +47,7 @@ try {
   await page.goto(`${baseURL}/products/paracetamol-500mg-tablets-20-pack`, {
     waitUntil: "domcontentloaded",
   });
+  await page.waitForTimeout(3500);
   await page.locator('button:has-text("Add to cart")').first().click();
   await page.waitForFunction(
     () => {
@@ -62,6 +63,7 @@ try {
   await page.goto(`${baseURL}/cart`, { waitUntil: "networkidle" });
   await page.locator('a:has-text("Proceed to checkout")').first().click();
   await page.waitForURL("**/checkout", { timeout: 20000 });
+  await page.waitForTimeout(2000);
 
   await page.fill("#town", "Westlands");
   await page.fill("#address", "E2E Test Tower, 3rd Floor");

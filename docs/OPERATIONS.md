@@ -32,11 +32,13 @@ The root `package.json` delegates to the `frontend` workspace.
 
 | Branch | Vercel project | URL | Database |
 |---|---|---|---|
-| `production` | `getmo-production` | https://getmo-production-am-ce.vercel.app | Neon `getmo-db` (empty — populate via admin) |
-| `staging` | `getmo-staging` | https://getmo-staging.vercel.app | Neon `getmo-db-staging` (seeded demo data) |
+| `production` | `getmo-production` | https://getmo-production.vercel.app | Neon `getmo-db` (empty — populate via admin) |
+| `staging` | `getmo-staging` | https://getmo-staging-flax.vercel.app | Neon `getmo-db-staging` (seeded demo data) |
 | `dev` | — | local / preview only | — |
 
-Owner: Vercel team `am-ce` (account `ezekielmaina2004-4608`). Hosted storage uses `STORAGE_DRIVER=database` (prescriptions + product images in PostgreSQL) because the serverless filesystem is read-only. Set S3 credentials and `STORAGE_DRIVER=s3` for object storage at scale.
+Owner: Vercel account `myusercloud` (team `myuserclouds-projects`). Hosted storage uses `STORAGE_DRIVER=database` (prescriptions + product images in PostgreSQL) because the serverless filesystem is read-only. Set S3 credentials and `STORAGE_DRIVER=s3` for object storage at scale.
+
+> Older deployments under a previous Vercel account are superseded. Use the URLs above.
 
 ### Automatic branch deploys (requires one secret)
 A GitHub Actions workflow (`.github/workflows/deploy.yml` in the `getmo-frontend` repo) deploys on push to `staging` and `production`, applies Prisma migrations, then builds and deploys.

@@ -19,8 +19,8 @@ This is a **monorepo of services**, each in its own folder and independently pub
 
 | Branch | Environment | URL |
 |---|---|---|
-| `production` | Main site (Vercel `getmo-production`) | https://getmo-production-am-ce.vercel.app |
-| `staging` | Testing (Vercel `getmo-staging`, seeded demo data) | https://getmo-staging.vercel.app |
+| `production` | Main site (Vercel `getmo-production`) | https://getmo-production.vercel.app |
+| `staging` | Testing (Vercel `getmo-staging`, seeded demo data) | https://getmo-staging-flax.vercel.app |
 | `dev` | Local development | `http://localhost:3000` |
 
 Staging is fully seeded and verified with end-to-end browser tests (registration, cart, checkout, admin, prescription upload, private file serving, product image upload). Production starts with an empty database — create the first Super Admin and populate the catalogue when ready (see `docs/OPERATIONS.md`).
