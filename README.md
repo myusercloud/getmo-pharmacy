@@ -63,7 +63,7 @@ npm run test
 npm run build
 ```
 
-Browser E2E (requires Chrome + a running server): `npm run test:e2e`.
+E2E (Playwright): `npm run test:e2e` — starts the local server automatically, or point it at staging with `PLAYWRIGHT_BASE_URL=https://getmo-staging-flax.vercel.app npm run test:e2e`.
 
 ## Service details
 

@@ -50,6 +50,9 @@ npx --yes vercel deploy -p getmo-staging --prod --yes      # staging
 npx --yes vercel deploy -p getmo-production --prod --yes   # production
 ```
 
+## Automated E2E
+Playwright specs live in `frontend/tests/e2e`. Local: `npm run test:e2e` (starts the app and uses the seeded DB). CI: `.github/workflows/e2e.yml` spins up ephemeral PostgreSQL, migrates, seeds, builds and runs the suite. Run against hosted staging with `PLAYWRIGHT_BASE_URL=https://getmo-staging-flax.vercel.app npm run test:e2e` (creates test data in staging).
+
 ## Production deploy
 1. Provision PostgreSQL (see `database/README.md`) and run `npm run db:deploy`.
 2. Set environment variables from `frontend/.env.example` in the host.

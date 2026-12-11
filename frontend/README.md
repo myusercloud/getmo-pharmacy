@@ -211,11 +211,23 @@ This supports professional oversight; ensure your pharmacy operates under the ap
 ## 10. Testing
 
 ```bash
-npm run typecheck     # tsc --noEmit
-npm run lint          # eslint
-npm run test          # vitest run
-npm run build         # production build
+npm run typecheck        # tsc --noEmit
+npm run lint             # eslint
+npm run test             # Vitest unit + integration
+npm run test:e2e         # Playwright E2E (chromium)
+npm run test:e2e:mobile  # Playwright E2E (mobile viewport)
+npm run test:e2e:ui      # Playwright UI mode
+npm run test:e2e:report  # open the last HTML report
+npm run build            # production build
 ```
+
+Playwright is configured in `playwright.config.ts` (`tests/e2e/*.spec.ts`). By default it starts the local dev server on port 3000 and uses the seeded demo accounts. To run against a deployed environment:
+
+```bash
+PLAYWRIGHT_BASE_URL=https://getmo-staging-flax.vercel.app npm run test:e2e
+```
+
+⚠️ Against staging the tests create a customer, an order and a prescription. Use the dedicated staging environment only. Install browsers once with `npm run test:e2e:install`. CI runs the suite against an ephemeral Postgres (`.github/workflows/e2e.yml`).
 
 Current coverage (Vitest, `tests/`):
 - Money formatting/rounding and quantity bounds.
@@ -308,7 +320,9 @@ These are implemented honestly and documented rather than faked:
 | `npm run build` / `start` | Production build / run |
 | `npm run lint` / `typecheck` | Static checks |
 | `npm run test` | Vitest unit + integration suite |
-| `npm run test:e2e` | Browser E2E smoke test (requires a running server + Chrome) |
+| `npm run test:e2e` | Playwright E2E suite (starts the local server) |
+| `npm run test:e2e:mobile` | Playwright E2E (mobile) |
+| `npm run test:e2e:ui` | Playwright interactive UI |
 | `npm run db:migrate` | Create/apply dev migration |
 | `npm run db:deploy` | Apply migrations in production |
 | `npm run db:seed` | Seed demo data |

@@ -332,7 +332,7 @@ Test every feature below in order. Each item lists **where**, **steps** and **ex
 - [ ] `npm run lint` — no errors.
 - [ ] `npm run test` — 27 tests pass (RBAC, validation, M-Pesa, checkout, coupons, stock, prescriptions).
 - [ ] `npm run build` — production build succeeds.
-- [ ] `npm run test:e2e` — register → add to cart → COD checkout → admin sees order. Requires Chrome + running server. ⚠️ Creates a test customer/order (reset DB after).
+- [ ] `npm run test:e2e` — Playwright suite: auth/roles, storefront, cart, COD checkout, admin screens, prescription upload/private file, payment options. It starts the local server; run against staging with `PLAYWRIGHT_BASE_URL=https://getmo-staging-flax.vercel.app`. ⚠️ Creates a test customer/order/prescription on the target environment.
 
 ---
 

@@ -66,14 +66,16 @@ export async function loginAction(
   formData: FormData,
 ): Promise<AuthState> {
   const h = await headers();
-  const limit = rateLimit(clientKey(h, "login"), 10, 300);
-  if (!limit.allowed) return { error: "Too many attempts. Please try again later." };
-
   const parsed = loginSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
     return { error: parsed.error.issues[0]?.message ?? "Check your details." };
   }
   const { email, password } = parsed.data;
+
+  // Rate limit per IP + email so one account cannot lock out everyone behind
+  // a shared IP, and test runs with different users do not collide.
+  const limit = rateLimit(`${clientKey(h, "login")}:${email}`, 10, 300);
+  if (!limit.allowed) return { error: "Too many attempts. Please try again later." };
 
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user || user.deletedAt || !user.isActive) {
