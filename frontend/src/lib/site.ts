@@ -1,7 +1,7 @@
 export const siteConfig = {
-  name: process.env.NEXT_PUBLIC_SITE_NAME || "Getmo Homecare",
+  name: process.env.NEXT_PUBLIC_SITE_NAME || "Getmo Pharmacy",
   description:
-    "Getmo Homecare Pharmacy — trusted medicines, wellness essentials and home healthcare delivered across Kenya. Upload prescriptions, order online, pay with M-Pesa.",
+    "Getmo Pharmacy — genuine medicines, wellness essentials and pharmacy services delivered across Kenya. Upload prescriptions, order online, pay with M-Pesa.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://getmohomecare.com",
   supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || "+254723015506",
   supportEmail:

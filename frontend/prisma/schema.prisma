@@ -570,7 +570,7 @@ model BlogPost {
   excerpt        String
   content        String
   coverImage     String?
-  author         String    @default("Getmo Homecare")
+  author         String    @default("Getmo Pharmacy")
   isPublished    Boolean   @default(false)
   publishedAt    DateTime?
   seoTitle       String?

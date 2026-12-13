@@ -31,7 +31,7 @@ export default async function InvoicePage({
         <div className="flex items-start justify-between gap-6 border-b border-ink-100 pb-6">
           <div>
             <p className="display text-2xl font-black text-brand-900">getmo</p>
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-ink-400">Homecare Pharmacy</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-ink-400">Getmo Pharmacy</p>
             <div className="mt-3 text-xs text-ink-500">
               <p>{siteConfig.supportPhone}</p>
               <p>{siteConfig.supportEmail}</p>

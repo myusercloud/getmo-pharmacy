@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Online Pharmacy & Home Healthcare Kenya`,
+    default: `${siteConfig.name} — Online Pharmacy Kenya`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
     "buy medicine online Kenya",
     "M-Pesa pharmacy",
     "prescription delivery Nairobi",
-    "home healthcare Kenya",
-    "Getmo Homecare",
+    "pharmacy delivery Kenya",
+    "Getmo Pharmacy",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     locale: "en_KE",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Online Pharmacy & Home Healthcare Kenya`,
+    title: `${siteConfig.name} — Online Pharmacy Kenya`,
     description: siteConfig.description,
     images: [{ url: "/og.png", width: 1200, height: 630, alt: siteConfig.name }],
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#452A7D",
+  themeColor: "#1F42B8",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,

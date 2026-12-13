@@ -11,7 +11,7 @@ import { EmptyState } from "@/components/ui/states";
 export const metadata: Metadata = {
   title: "Shop all medicines, vitamins & health products",
   description:
-    "Browse the full Getmo Homecare catalogue — over-the-counter and prescription medicines, vitamins, skincare, baby care and medical equipment. Delivery across Kenya with M-Pesa checkout.",
+    "Browse the full Getmo Pharmacy catalogue — over-the-counter and prescription medicines, vitamins, skincare, baby care and medical equipment. Delivery across Kenya with M-Pesa checkout.",
   alternates: { canonical: "/products" },
 };
 

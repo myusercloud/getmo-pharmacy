@@ -1,6 +1,6 @@
-# Getmo Homecare — Pharmacy E-commerce Platform
+# Getmo Pharmacy — Pharmacy E-commerce Platform
 
-Production-oriented online pharmacy for **Getmo Homecare** (Kenya) — medicines, wellness and home healthcare with M-Pesa payments and pharmacist prescription verification.
+Production-oriented online pharmacy for **Getmo Pharmacy** (Kenya) — medicines, wellness and pharmacy services with M-Pesa payments and pharmacist prescription verification.
 
 This is a **single repository** organized into clear service folders, so there is one source of truth and no mirrored repos to keep in sync.
 
@@ -89,4 +89,4 @@ Everything lives in one repository: **`github.com/myusercloud/getmo-pharmacy`**.
 
 The earlier per-service mirror repos (`getmo-frontend`, `getmo-database`, `getmo-shared`, `getmo-docs`, `getmo-infra`) have been archived on GitHub to remove duplication. Their history remains available for reference.
 
-© Getmo Homecare.
+© Getmo Pharmacy.

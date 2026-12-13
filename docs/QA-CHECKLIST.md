@@ -1,4 +1,4 @@
-# Getmo Homecare — Manual QA checklist
+# Getmo Pharmacy — Manual QA checklist
 
 Test every feature below in order. Each item lists **where**, **steps** and **expected result**.
 

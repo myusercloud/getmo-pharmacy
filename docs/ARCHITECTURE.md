@@ -1,6 +1,6 @@
 # Architecture
 
-Getmo Homecare is organized as a **single repository with clear service folders**. The umbrella repository (`getmo-pharmacy`) is the only source of truth; per-service mirror repositories were archived to avoid duplication.
+Getmo Pharmacy is organized as a **single repository with clear service folders**. The umbrella repository (`getmo-pharmacy`) is the only source of truth; per-service mirror repositories were archived to avoid duplication.
 
 ```
 .

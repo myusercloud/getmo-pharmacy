@@ -613,7 +613,7 @@ const blogPosts = [
     slug: "how-to-upload-a-prescription-online-kenya",
     title: "How to Upload a Prescription Online in Kenya",
     excerpt:
-      "A simple walkthrough of submitting a prescription to Getmo Homecare, what our pharmacists check, and how long verification takes.",
+      "A simple walkthrough of submitting a prescription to Getmo Pharmacy, what our pharmacists check, and how long verification takes.",
     coverImage: IMG(IMAGES.pills),
     content:
       "## Why prescriptions are reviewed\nEvery prescription-only medicine must be verified by a licensed pharmacist before it is dispensed. This protects you from incorrect medicines, unsafe combinations and counterfeit products.\n\n## Step 1 — Prepare a clear image\nTake a well-lit photo of the full prescription, including the date, prescriber's details and medicine names. PDFs exported from a clinic portal also work.\n\n## Step 2 — Upload securely\nUse the prescription upload page, add your contact details and consent. Your document is stored privately and can only be opened by authorised pharmacy staff.\n\n## Step 3 — Pharmacist review\nA pharmacist reviews your document, confirms the medicines and contacts you if anything is unclear. Once approved, you can order the prescribed items.\n\n## Privacy matters\nYour prescription is health data. We never publish it, and access is restricted to authorised personnel under the Kenya Data Protection Act, 2019.",
@@ -653,7 +653,7 @@ async function main() {
     );
   }
 
-  console.log("Seeding Getmo Homecare…");
+  console.log("Seeding Getmo Pharmacy…");
 
   // Permissions catalogue
   const permissionRecords = await Promise.all(

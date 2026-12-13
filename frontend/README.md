@@ -1,8 +1,8 @@
-# Getmo Homecare — Online Pharmacy & Home Healthcare
+# Getmo Pharmacy — Online Pharmacy
 
-A production-oriented, full-stack pharmacy e-commerce platform for **Getmo Homecare** (Kenya). Built with Next.js App Router, TypeScript, PostgreSQL and Prisma, with M-Pesa payments, pharmacist prescription verification, and a secure role-based admin console.
+A production-oriented, full-stack pharmacy e-commerce platform for **Getmo Pharmacy** (Kenya). Built with Next.js App Router, TypeScript, PostgreSQL and Prisma, with M-Pesa payments, pharmacist prescription verification, and a secure role-based admin console.
 
-> **Brand:** Getmo Homecare · **Market:** Kenya · **Currency:** KES · **Primary payment:** M-Pesa
+> **Brand:** Getmo Pharmacy · **Market:** Kenya · **Currency:** KES · **Primary payment:** M-Pesa
 
 ---
 
@@ -54,7 +54,7 @@ A production-oriented, full-stack pharmacy e-commerce platform for **Getmo Homec
 
 ## 3. Brand & design
 
-Brand assets were extracted from the existing Getmo Homecare identity. Tokens live in `src/app/globals.css`.
+Brand assets were extracted from the existing Getmo Pharmacy identity. Tokens live in `src/app/globals.css`.
 
 | Token | Value | Use |
 |---|---|---|
@@ -331,4 +331,4 @@ These are implemented honestly and documented rather than faked:
 
 ---
 
-© Getmo Homecare. Built as a deploy-ready platform. Configure real payment, storage, email and pharmacy credentials before accepting live orders.
+© Getmo Pharmacy. Built as a deploy-ready platform. Configure real payment, storage, email and pharmacy credentials before accepting live orders.

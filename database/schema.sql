@@ -210,7 +210,7 @@ CREATE TABLE public."BlogPost" (
     excerpt text NOT NULL,
     content text NOT NULL,
     "coverImage" text,
-    author text DEFAULT 'Getmo Homecare'::text NOT NULL,
+    author text DEFAULT 'Getmo Pharmacy'::text NOT NULL,
     "isPublished" boolean DEFAULT false NOT NULL,
     "publishedAt" timestamp(3) without time zone,
     "seoTitle" text,

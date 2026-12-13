@@ -138,7 +138,7 @@ export async function forgotPasswordAction(
     const link = `${siteConfig.url}/reset-password?token=${token}`;
     await sendEmail({
       to: email,
-      subject: "Reset your Getmo Homecare password",
+      subject: "Reset your Getmo Pharmacy password",
       text: `Use this link within 1 hour to reset your password: ${link}\n\nIf you did not request this, you can ignore this email.`,
     });
     if (process.env.NODE_ENV !== "production") {

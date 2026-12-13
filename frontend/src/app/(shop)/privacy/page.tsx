@@ -5,7 +5,7 @@ import { getSettings } from "@/lib/settings";
 export const metadata: Metadata = {
   title: "Privacy policy",
   description:
-    "How Getmo Homecare collects, uses and protects your personal and health data under the Kenya Data Protection Act, 2019.",
+    "How Getmo Pharmacy collects, uses and protects your personal and health data under the Kenya Data Protection Act, 2019.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -25,9 +25,9 @@ export default async function PrivacyPage() {
         <div className="prose-content mt-6">
           <h2>Who we are</h2>
           <p>
-            Getmo Homecare provides home-based healthcare and an online pharmacy in
-            Kenya. This policy explains how we handle personal and health data in
-            line with the Kenya Data Protection Act, 2019.
+            Getmo Pharmacy is an online pharmacy serving customers across Kenya.
+            This policy explains how we handle personal and health data in line
+            with the Kenya Data Protection Act, 2019.
           </p>
 
           <h2>Information we collect</h2>

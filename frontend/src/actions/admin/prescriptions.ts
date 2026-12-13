@@ -62,7 +62,7 @@ export async function reviewPrescriptionAction(
 
   await sendEmail({
     to: prescription.email,
-    subject: "Your Getmo Homecare prescription update",
+    subject: "Your Getmo Pharmacy prescription update",
     text:
       decision === "APPROVED"
         ? "Good news — your prescription has been approved. You can now order your prescribed medicines."

@@ -38,7 +38,7 @@ export async function generateMetadata({
   const description =
     product.seoDescription ||
     product.shortDescription ||
-    `${product.name} available at Getmo Homecare Kenya.`;
+    `${product.name} available at Getmo Pharmacy Kenya.`;
   return {
     title,
     description,

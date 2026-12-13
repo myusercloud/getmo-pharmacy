@@ -34,7 +34,7 @@ jobs:
       DATABASE_URL: postgresql://getmo:getmo@localhost:5432/getmo?schema=public
       AUTH_SECRET: ci-e2e-secret-0123456789abcdef0123456789
       NEXT_PUBLIC_APP_URL: http://localhost:3000
-      NEXT_PUBLIC_SITE_NAME: Getmo Homecare (CI)
+      NEXT_PUBLIC_SITE_NAME: Getmo Pharmacy (CI)
       MPESA_MODE: mock
       ALLOW_MOCK_CALLBACK: "true"
       STORAGE_DRIVER: local

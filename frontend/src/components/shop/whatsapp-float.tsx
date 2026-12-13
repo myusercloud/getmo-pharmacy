@@ -5,7 +5,7 @@ export function WhatsAppFloat() {
   return (
     <a
       href={whatsappLink(
-        "Hello Getmo Homecare, I would like to speak with a pharmacist about my order.",
+        "Hello Getmo Pharmacy, I would like to speak with a pharmacist about my order.",
       )}
       target="_blank"
       rel="noopener noreferrer"

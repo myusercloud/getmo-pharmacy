@@ -19,7 +19,7 @@ const ALLOWED_MIME = new Map<string, string>([
   ["application/pdf", "pdf"],
 ]);
 
-export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024; // 4 MB (fits serverless request limits)
 
 export function isAllowedUpload(mimeType: string, size: number) {
   return ALLOWED_MIME.has(mimeType) && size > 0 && size <= MAX_UPLOAD_BYTES;
@@ -47,7 +47,7 @@ export async function savePrivateFile(
     throw new Error("Unsupported file type. Upload a JPG, PNG, WebP or PDF.");
   }
   if (data.byteLength > MAX_UPLOAD_BYTES) {
-    throw new Error("File is too large. Maximum size is 8MB.");
+    throw new Error("File is too large. Maximum size is 4MB.");
   }
   if (driver() === "database" || driver() === "db") {
     const blob = await prisma.privateFile.create({

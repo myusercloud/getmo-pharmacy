@@ -228,27 +228,27 @@ export default async function HomePage() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden bg-brand-950">
         <HeroSlideshow slides={HERO_SLIDES} interval={7000} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-brand-950/90 via-brand-950/55 to-brand-900/25" />
+        <div className="pointer-events-none absolute inset-0 bg-brand-950/65 sm:bg-transparent sm:bg-gradient-to-r sm:from-brand-950/90 sm:via-brand-950/55 sm:to-brand-900/25" />
         <span className="pointer-events-none absolute -right-24 top-0 size-[28rem] rounded-full bg-accent-400/20 blur-3xl" />
 
-        <div className="container-page relative flex min-h-[78vh] items-center py-16 sm:py-20">
-          <div className="max-w-2xl rounded-[1.75rem] border border-white/15 bg-brand-900/40 p-7 shadow-2xl shadow-brand-950/30 backdrop-blur-md sm:p-10">
+        <div className="container-page relative flex min-h-[72vh] items-center py-12 sm:min-h-[78vh] sm:py-20">
+          <div className="max-w-2xl rounded-none border-0 bg-transparent p-0 sm:rounded-[1.75rem] sm:border sm:border-white/15 sm:bg-brand-900/40 sm:p-10 sm:shadow-2xl sm:shadow-brand-950/30 sm:backdrop-blur-md">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.28em] text-white/80">
               <span className="size-1.5 rounded-full bg-accent-300" />
               Licensed Nairobi pharmacy
             </span>
 
-            <h1 className="mt-6 text-[2.9rem] font-semibold leading-[0.94] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mt-5 text-[2.35rem] font-semibold leading-[0.98] tracking-[-0.035em] text-white sm:mt-6 sm:text-6xl lg:text-7xl">
               Your area{" "}
               <span className="text-accent-300">neighbourhood</span> pharmacy.
             </h1>
 
-            <p className="mt-6 max-w-md text-base leading-relaxed text-white/75 sm:text-lg">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80 sm:mt-6 sm:text-lg">
               Your certified source of pharmaceutical services and products —
               prescribed, verified and delivered across Kenya.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
               <ArrowButton href="/products">
                 Shop the pharmacy <ArrowRight className="size-4" />
               </ArrowButton>
@@ -257,7 +257,7 @@ export default async function HomePage() {
               </ArrowButton>
             </div>
 
-            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-medium text-white/65">
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-medium text-white/65 sm:mt-9">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="size-3.5 text-accent-300" /> Genuine medicines
               </span>
@@ -288,7 +288,7 @@ export default async function HomePage() {
       </div>
 
       {/* OUR SERVICE */}
-      <section className="container-page py-20 sm:py-28">
+      <section className="container-page py-14 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-700">
             Our service
@@ -302,7 +302,7 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-12">
+        <div className="mt-8 grid gap-4 sm:mt-12 lg:grid-cols-12">
           <div className="grid gap-4 lg:col-span-7">
             <Link
               href={first.href}
@@ -403,7 +403,7 @@ export default async function HomePage() {
       </section>
 
       {/* WELCOME */}
-      <section className="relative overflow-hidden bg-brand-900 py-20 text-white sm:py-24">
+      <section className="relative overflow-hidden bg-brand-900 py-14 text-white sm:py-24">
         <span
           aria-hidden
           className="pointer-events-none absolute -right-4 top-1/2 hidden -translate-y-1/2 text-[20rem] font-bold leading-none text-white/[0.04] lg:block"
@@ -419,7 +419,7 @@ export default async function HomePage() {
             </p>
             <h2 className="mt-4 max-w-xl text-3xl font-semibold leading-tight tracking-[-0.03em] sm:text-5xl">
               Welcome to{" "}
-              <span className="text-accent-300">Getmo Homecare</span>.
+              <span className="text-accent-300">Getmo Pharmacy</span>.
             </h2>
             <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/70 sm:text-base">
               We have been providing pharmacy services to residents of Nairobi
@@ -459,7 +459,7 @@ export default async function HomePage() {
             <div className="relative aspect-[4/4.6] overflow-hidden rounded-[1.75rem] border border-white/15">
               <Image
                 src={WELCOME_IMAGE}
-                alt="A Getmo Homecare pharmacist ready to help"
+                alt="A Getmo Pharmacy pharmacist ready to help"
                 fill
                 sizes="(max-width: 1024px) 90vw, 40vw"
                 className="object-cover object-[center_18%]"
@@ -484,7 +484,7 @@ export default async function HomePage() {
       </section>
 
       {/* PROGRAMMES */}
-      <section className="container-page py-20 sm:py-28">
+      <section className="container-page py-14 sm:py-24">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-700">
             Care programmes
@@ -498,7 +498,7 @@ export default async function HomePage() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:mt-12 md:grid-cols-3">
           {PROGRAMMES.map((programme, index) => (
             <div
               key={programme.title}
@@ -531,7 +531,7 @@ export default async function HomePage() {
       </section>
 
       {/* SHOP */}
-      <section className="border-y border-brand-900/10 bg-white py-20 sm:py-24">
+      <section className="border-y border-brand-900/10 bg-white py-14 sm:py-24">
         <div className="container-page">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -550,19 +550,19 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-2">
+          <div className="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1 sm:mt-8 sm:flex-wrap sm:overflow-visible sm:pb-0">
             {chips.map((category) => (
               <Link
                 key={category.id}
                 href={`/categories/${category.slug}`}
-                className="rounded-full border border-brand-900/10 bg-brand-50 px-4 py-2 text-xs font-semibold text-brand-800 transition hover:border-brand-800 hover:bg-brand-800 hover:text-white"
+                className="shrink-0 whitespace-nowrap rounded-full border border-brand-900/10 bg-brand-50 px-4 py-2 text-xs font-semibold text-brand-800 transition hover:border-brand-800 hover:bg-brand-800 hover:text-white"
               >
                 {category.name}
               </Link>
             ))}
           </div>
 
-          <div className="mt-12">
+          <div className="mt-10 sm:mt-12">
             <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-700">
               Featured products
             </p>
@@ -578,9 +578,9 @@ export default async function HomePage() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="container-page py-16 sm:py-20">
+      <section className="container-page py-12 sm:py-20">
         <div className="overflow-hidden rounded-[1.75rem] border border-brand-900/10 bg-brand-50">
-          <div className="grid gap-8 p-7 sm:p-10 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-7 p-6 sm:gap-8 sm:p-10 lg:grid-cols-2 lg:items-center">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-700">
                 Newsletter

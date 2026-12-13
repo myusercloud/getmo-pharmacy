@@ -1,4 +1,4 @@
-# Multi-stage image for the Getmo Homecare frontend (full-stack Next.js service).
+# Multi-stage image for the Getmo Pharmacy frontend (full-stack Next.js service).
 # Build context must be the `frontend/` directory:
 #   docker build -f infra/Dockerfile -t getmo-frontend ./frontend
 

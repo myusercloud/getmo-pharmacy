@@ -234,7 +234,7 @@ export const blogSchema = z.object({
   excerpt: z.string().trim().min(10).max(300),
   content: z.string().trim().min(20),
   coverImage: z.string().trim().url().optional().or(z.literal("")),
-  author: z.string().trim().min(2).max(80).default("Getmo Homecare"),
+  author: z.string().trim().min(2).max(80).default("Getmo Pharmacy"),
   isPublished: z.coerce.boolean().optional(),
   seoTitle: z.string().trim().max(160).optional().or(z.literal("")),
   seoDescription: z.string().trim().max(320).optional().or(z.literal("")),

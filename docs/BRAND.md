@@ -1,6 +1,6 @@
 # Brand system
 
-Extracted from the existing Getmo Homecare identity (logo artwork) rather than a generic pharmacy template.
+Extracted from the existing Getmo Pharmacy identity (logo artwork) rather than a generic pharmacy template.
 
 ## Colours
 
@@ -21,7 +21,7 @@ Full scales live in `frontend/src/app/globals.css` under `@theme`.
 - Headings use tight tracking; eyebrows are uppercase with wide tracking.
 
 ## Logo
-Recreated lockup in `frontend/src/components/shop/logo.tsx`: purple circular mark with a white "g", overlapping teal cross, plus the `getmo` wordmark and `HOMECARE` sublabel. Replace with the official vector asset when available.
+Recreated lockup in `frontend/src/components/shop/logo.tsx`: purple circular mark with a white "g", overlapping teal cross, plus the `getmo` wordmark and `PHARMACY` sublabel. Replace with the official vector asset when available.
 
 ## Design principles
 Premium, modern, minimal, trustworthy, spacious. Avoid blue-and-white pharmacy clichés, heavy gradients, glassmorphism and decorative clutter. Consistent product cards, restrained motion, accessible contrast, mobile-first.

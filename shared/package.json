@@ -2,7 +2,7 @@
   "name": "@getmo/shared",
   "version": "1.0.0",
   "private": true,
-  "description": "Shared Kenyan counties, RBAC permissions and status contracts for Getmo Homecare services.",
+  "description": "Shared Kenyan counties, RBAC permissions and status contracts for Getmo Pharmacy services.",
   "files": ["data"],
   "exports": {
     "./counties": "./data/counties.json",

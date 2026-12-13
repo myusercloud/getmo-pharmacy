@@ -12,7 +12,7 @@ export function Logo({
   return (
     <Link
       href="/"
-      aria-label="Getmo Homecare — home"
+      aria-label="Getmo Pharmacy — home"
       className={cn("group flex items-center gap-2.5", className)}
     >
       <span
@@ -46,7 +46,7 @@ export function Logo({
             variant === "light" ? "text-accent-200" : "text-ink-500",
           )}
         >
-          Homecare
+          Pharmacy
         </span>
       </span>
     </Link>

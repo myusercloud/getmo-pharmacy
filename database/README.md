@@ -1,4 +1,4 @@
-# Getmo Homecare — Database service
+# Getmo Pharmacy — Database service
 
 PostgreSQL is the system of record for the platform. This service folder owns provisioning, local development, backups and schema snapshots.
 

@@ -147,7 +147,7 @@ export function BlogForm({
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="sm:col-span-2"><label className={label}>Title</label><input name="title" required defaultValue={initial?.title} className={input} /></div>
         <div><label className={label}>Slug</label><input name="slug" required defaultValue={initial?.slug} className={input} /></div>
-        <div><label className={label}>Author</label><input name="author" required defaultValue={initial?.author ?? "Getmo Homecare"} className={input} /></div>
+        <div><label className={label}>Author</label><input name="author" required defaultValue={initial?.author ?? "Getmo Pharmacy"} className={input} /></div>
         <div className="sm:col-span-2"><label className={label}>Cover image URL</label><input name="coverImage" defaultValue={initial?.coverImage ?? ""} className={input} /></div>
         <div className="sm:col-span-2"><label className={label}>Excerpt</label><textarea name="excerpt" required rows={2} defaultValue={initial?.excerpt} className="w-full rounded-lg border border-ink-200 px-3 py-2 text-sm" /></div>
         <div className="sm:col-span-2"><label className={label}>Content (markdown)</label><textarea name="content" required rows={12} defaultValue={initial?.content} className="w-full rounded-lg border border-ink-200 px-3 py-2 font-mono text-xs" /></div>

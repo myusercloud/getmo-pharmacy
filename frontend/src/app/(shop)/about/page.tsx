@@ -5,9 +5,9 @@ import { Breadcrumbs } from "@/components/shop/breadcrumbs";
 import { buttonVariants } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "About Getmo Homecare",
+  title: "About Getmo Pharmacy",
   description:
-    "Getmo Homecare combines trusted home-based healthcare with a modern online pharmacy — genuine products, pharmacist-verified prescriptions and reliable delivery across Kenya.",
+    "Getmo Pharmacy is a modern online pharmacy — genuine products, pharmacist-verified prescriptions and reliable delivery across Kenya.",
   alternates: { canonical: "/about" },
 };
 
@@ -19,14 +19,14 @@ export default function AboutPage() {
         <div>
           <p className="eyebrow">Our story</p>
           <h1 className="display mt-1.5 text-3xl font-semibold leading-tight text-ink-900 sm:text-4xl">
-            Clinical care, delivered to your home
+            Trusted pharmacy care, delivered across Kenya
           </h1>
           <div className="prose-content mt-4">
             <p>
-              Getmo Homecare exists to bridge the gap between hospital and home.
-              We provide professional home-based healthcare across Kenya — nursing,
-              physiotherapy, equipment hire, lab services and chronic care support —
-              delivered with compassion and clinical excellence.
+              Getmo Pharmacy exists to make quality healthcare accessible. We
+              provide professional pharmacy services across Kenya — prescription
+              dispensing, wellness advice, medical equipment and chronic-care
+              support — delivered with compassion and clinical excellence.
             </p>
             <p>
               Our online pharmacy extends that same standard of care to everyday
@@ -51,7 +51,7 @@ export default function AboutPage() {
           {[
             { icon: ShieldCheck, title: "Genuine & safe", text: "Products sourced from trusted suppliers and stored correctly." },
             { icon: Stethoscope, title: "Pharmacist-led", text: "Prescription verification and professional guidance." },
-            { icon: HeartHandshake, title: "Homecare heritage", text: "Years of delivering clinical care in Kenyan homes." },
+            { icon: HeartHandshake, title: "Pharmacy heritage", text: "Years of delivering trusted pharmacy care across Kenya." },
             { icon: Truck, title: "Nationwide", text: "Same-day dispatch in Nairobi and courier countrywide." },
           ].map((v) => (
             <div key={v.title} className="rounded-xl border border-ink-100 bg-white p-5">

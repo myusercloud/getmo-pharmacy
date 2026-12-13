@@ -1,4 +1,4 @@
-# Getmo Homecare — Shared domain contracts
+# Getmo Pharmacy — Shared domain contracts
 
 Framework-agnostic reference data and contracts shared across services.
 

@@ -5,9 +5,9 @@ import { getSettings } from "@/lib/settings";
 import { whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Getmo Homecare",
+  title: "Contact Getmo Pharmacy",
   description:
-    "Speak to the Getmo Homecare pharmacy team about orders, prescriptions and delivery. Reach us by phone, email or WhatsApp.",
+    "Speak to the Getmo Pharmacy pharmacy team about orders, prescriptions and delivery. Reach us by phone, email or WhatsApp.",
   alternates: { canonical: "/contact" },
 };
 
@@ -39,7 +39,7 @@ export default async function ContactPage() {
               <p className="mt-0.5 text-xs text-ink-400">Mon–Sat, 8am–8pm</p>
             </div>
           </a>
-          <a href={whatsappLink("Hello Getmo Homecare, I need some help.")} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 rounded-xl border border-ink-100 bg-white p-5 hover:border-brand-200">
+          <a href={whatsappLink("Hello Getmo Pharmacy, I need some help.")} target="_blank" rel="noopener noreferrer" className="flex items-start gap-3 rounded-xl border border-ink-100 bg-white p-5 hover:border-brand-200">
             <span className="flex size-10 items-center justify-center rounded-full bg-emerald-50 text-emerald-700"><MessageCircle className="size-5" /></span>
             <div>
               <p className="text-sm font-semibold text-ink-900">WhatsApp</p>

@@ -1,8 +1,8 @@
 {
-  "name": "getmo-homecare",
+  "name": "getmo-pharmacy",
   "version": "1.0.0",
   "private": true,
-  "description": "Getmo Homecare pharmacy e-commerce platform — monorepo of services.",
+  "description": "Getmo Pharmacy e-commerce platform — monorepo of services.",
   "scripts": {
     "install:all": "npm --prefix frontend install",
     "dev": "npm --prefix frontend run dev",

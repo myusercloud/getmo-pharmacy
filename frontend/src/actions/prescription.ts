@@ -37,7 +37,7 @@ export async function uploadPrescriptionAction(
     return { error: "Attach a prescription image or PDF." };
   }
   if (file.size > MAX_UPLOAD_BYTES) {
-    return { error: "File is too large. Maximum size is 8MB." };
+    return { error: "File is too large. Maximum size is 4MB." };
   }
   if (!isAllowedUpload(file.type, file.size)) {
     return { error: "Upload a JPG, PNG, WebP or PDF file." };

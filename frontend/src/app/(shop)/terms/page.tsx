@@ -5,7 +5,7 @@ import { getSettings } from "@/lib/settings";
 export const metadata: Metadata = {
   title: "Terms & conditions",
   description:
-    "The terms governing use of the Getmo Homecare online pharmacy and ordering of medicines in Kenya.",
+    "The terms governing use of the Getmo Pharmacy online pharmacy and ordering of medicines in Kenya.",
   alternates: { canonical: "/terms" },
 };
 
@@ -25,7 +25,7 @@ export default async function TermsPage() {
         <div className="prose-content mt-6">
           <h2>Using this website</h2>
           <p>
-            By using the Getmo Homecare website you agree to these terms. You must
+            By using the Getmo Pharmacy website you agree to these terms. You must
             be legally able to enter into a contract and provide accurate
             information when creating an account or placing an order.
           </p>

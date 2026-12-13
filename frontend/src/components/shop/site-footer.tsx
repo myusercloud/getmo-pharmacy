@@ -33,17 +33,17 @@ export async function SiteFooter() {
   const categories = allCategories.slice(0, 6);
 
   return (
-    <footer className="relative mt-20 overflow-hidden bg-ink-950 text-ink-200">
+    <footer className="relative mt-12 overflow-hidden bg-ink-950 text-ink-200 sm:mt-20">
       <span className="organic-blob -left-24 top-0 size-80 bg-brand-700/30" />
       <span className="organic-blob -right-24 top-32 size-72 bg-accent-400/10" style={{ animationDelay: "-7s" }} />
-      <div className="container-page relative z-10 grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
-        <div className="lg:col-span-2">
+      <div className="container-page relative z-10 grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-14 lg:grid-cols-5 lg:gap-10">
+        <div className="col-span-2 lg:col-span-2">
           <div className="rounded-xl bg-white/5 p-4">
             <Logo variant="light" />
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-300">
-            Trusted medicines, wellness essentials and home healthcare delivered
-            across Kenya. Licensed pharmacy support, secure prescriptions and
+            Trusted medicines, wellness essentials and pharmacy services delivered
+            across Kenya. Licensed pharmacist support, secure prescriptions and
             M-Pesa checkout.
           </p>
           <div className="mt-5 flex items-center gap-2 text-xs text-ink-400">
@@ -95,7 +95,7 @@ export async function SiteFooter() {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <h3 className="mb-4 text-xs font-bold uppercase tracking-widest text-ink-400">
             Get in touch
           </h3>
@@ -118,7 +118,7 @@ export async function SiteFooter() {
             </li>
           </ul>
           <a
-            href={whatsappLink("Hello Getmo Homecare, I would like some help with my order.")}
+            href={whatsappLink("Hello Getmo Pharmacy, I would like some help with my order.")}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm font-medium text-white hover:bg-white/15"
@@ -157,7 +157,7 @@ export async function SiteFooter() {
           Health information on this website is for general education and is not a
           substitute for professional medical advice. Prescription-only medicines
           require a valid prescription verified by a registered pharmacist. Getmo
-          Homecare processes personal and health data in line with the Kenya Data
+          Pharmacy processes personal and health data in line with the Kenya Data
           Protection Act, 2019.
         </div>
       </div>

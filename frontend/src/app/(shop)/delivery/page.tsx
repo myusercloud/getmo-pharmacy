@@ -6,7 +6,7 @@ import { formatKES } from "@/lib/money";
 export const metadata: Metadata = {
   title: "Delivery, payment & returns",
   description:
-    "Getmo Homecare delivery timelines, fees, payment options and returns policy for pharmacy orders in Kenya.",
+    "Getmo Pharmacy delivery timelines, fees, payment options and returns policy for pharmacy orders in Kenya.",
   alternates: { canonical: "/delivery" },
 };
 

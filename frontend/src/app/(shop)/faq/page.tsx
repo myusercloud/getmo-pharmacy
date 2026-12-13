@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/shop/breadcrumbs";
 export const metadata: Metadata = {
   title: "Frequently asked questions",
   description:
-    "Answers about ordering medicines online, prescriptions, M-Pesa payments and delivery from Getmo Homecare.",
+    "Answers about ordering medicines online, prescriptions, M-Pesa payments and delivery from Getmo Pharmacy.",
   alternates: { canonical: "/faq" },
 };
 

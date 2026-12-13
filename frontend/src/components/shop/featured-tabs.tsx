@@ -33,7 +33,7 @@ export function FeaturedTabs({
         <div
           role="tablist"
           aria-label="Featured products"
-          className="flex rounded-full border border-ink-100 bg-white p-1 shadow-sm"
+          className="no-scrollbar flex max-w-full overflow-x-auto rounded-full border border-ink-100 bg-white p-1 shadow-sm"
         >
           {TABS.map((tab) => (
             <button

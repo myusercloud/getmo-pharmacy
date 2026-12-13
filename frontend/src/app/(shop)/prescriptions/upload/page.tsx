@@ -10,7 +10,7 @@ import { whatsappLink } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Upload a prescription",
   description:
-    "Securely upload your prescription for review by a registered Getmo Homecare pharmacist. Private, encrypted and handled in line with Kenyan pharmacy regulations.",
+    "Securely upload your prescription for review by a registered Getmo Pharmacy pharmacist. Private, encrypted and handled in line with Kenyan pharmacy regulations.",
   alternates: { canonical: "/prescriptions/upload" },
 };
 

@@ -26,7 +26,7 @@ export async function generateMetadata({
     description:
       category.seoDescription ||
       category.description ||
-      `Shop ${category.name} at Getmo Homecare, delivered across Kenya.`,
+      `Shop ${category.name} at Getmo Pharmacy, delivered across Kenya.`,
     alternates: { canonical: `/categories/${slug}` },
   };
 }

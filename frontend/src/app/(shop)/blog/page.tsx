@@ -9,7 +9,7 @@ import { Breadcrumbs } from "@/components/shop/breadcrumbs";
 export const metadata: Metadata = {
   title: "Health hub — practical health & wellness reads",
   description:
-    "Evidence-informed articles on medicines, prescriptions, home care and everyday wellbeing from Getmo Homecare pharmacists.",
+    "Evidence-informed articles on medicines, prescriptions, pharmacy care and everyday wellbeing from Getmo Pharmacy pharmacists.",
   alternates: { canonical: "/blog" },
 };
 
