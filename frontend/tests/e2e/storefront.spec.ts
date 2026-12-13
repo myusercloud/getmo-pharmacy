@@ -6,7 +6,7 @@ test.describe("storefront", () => {
     await open(page, "/");
     await expect(page.getByRole("heading", { name: /Your health,/i })).toBeVisible();
     await expect(page.getByText(/Shop by category/i).first()).toBeVisible();
-    await expect(page.getByText(/Best sellers/i).first()).toBeVisible();
+    await expect(page.getByText(/Featured products/i).first()).toBeVisible();
   });
 
   test("search suggestions API returns products", async ({ request }) => {

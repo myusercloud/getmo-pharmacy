@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { Search, Loader2, ArrowRight } from "lucide-react";
+import { Search, Loader2, ArrowRight, X } from "lucide-react";
 import { formatKES } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
@@ -101,18 +101,31 @@ export function SearchBar({
           onFocus={() => query.trim().length >= 2 && setOpen(true)}
           placeholder={placeholder}
           aria-label="Search products"
-          className="h-11 w-full rounded-full border border-ink-200 bg-cream-100 pl-10 pr-24 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          className="h-11 w-full rounded-full border border-ink-200 bg-cream-100 pl-10 pr-28 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-brand-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20"
         />
+        {query.length > 0 && (
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setOpen(false);
+            }}
+            aria-label="Clear search"
+            className="absolute right-[5.4rem] top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-full text-ink-400 transition-all duration-200 hover:bg-ink-100 hover:text-ink-700"
+          >
+            <X className="size-3.5" />
+          </button>
+        )}
         <button
           type="submit"
-          className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-brand-700 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-800"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full bg-brand-700 px-4 py-1.5 text-xs font-semibold text-white transition hover:scale-[1.03] hover:bg-brand-800"
         >
           Search
         </button>
       </form>
 
       {showDropdown && (
-        <div className="absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-xl border border-ink-100 bg-white shadow-lift">
+        <div className="dropdown-morph absolute left-0 right-0 z-50 mt-2 overflow-hidden rounded-xl border border-ink-100 bg-white shadow-lift">
           {loading && products.length === 0 ? (
             <div className="flex items-center gap-2 px-4 py-6 text-sm text-ink-500">
               <Loader2 className="size-4 animate-spin" /> Searching…

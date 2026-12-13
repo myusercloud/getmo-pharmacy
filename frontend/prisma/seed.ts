@@ -23,7 +23,7 @@ const IMAGES = {
   equipment2: "photo-1584982751601-97dcc096659c",
   firstaid: "photo-1603398938378-e54eab446dde",
   thermometer: "photo-1609840114035-3c981b782dfe",
-  hygiene: "photo-1570194065650-d99fb4bedf0a",
+  hygiene: "photo-1583947215259-38e31be8751f",
   soap: "photo-1583324113626-70df0f4deaab",
   doctor: "photo-1559757148-5c350d0d3c56",
   beauty: "photo-1611930022073-b7a4ba5fcccd",
@@ -614,6 +614,7 @@ const blogPosts = [
     title: "How to Upload a Prescription Online in Kenya",
     excerpt:
       "A simple walkthrough of submitting a prescription to Getmo Homecare, what our pharmacists check, and how long verification takes.",
+    coverImage: IMG(IMAGES.pills),
     content:
       "## Why prescriptions are reviewed\nEvery prescription-only medicine must be verified by a licensed pharmacist before it is dispensed. This protects you from incorrect medicines, unsafe combinations and counterfeit products.\n\n## Step 1 — Prepare a clear image\nTake a well-lit photo of the full prescription, including the date, prescriber's details and medicine names. PDFs exported from a clinic portal also work.\n\n## Step 2 — Upload securely\nUse the prescription upload page, add your contact details and consent. Your document is stored privately and can only be opened by authorised pharmacy staff.\n\n## Step 3 — Pharmacist review\nA pharmacist reviews your document, confirms the medicines and contacts you if anything is unclear. Once approved, you can order the prescribed items.\n\n## Privacy matters\nYour prescription is health data. We never publish it, and access is restricted to authorised personnel under the Kenya Data Protection Act, 2019.",
   },
@@ -622,6 +623,7 @@ const blogPosts = [
     title: "Building a Practical Home First-Aid Kit",
     excerpt:
       "What a sensible household first-aid kit should include, how to store it, and when to replace supplies.",
+    coverImage: IMG(IMAGES.firstaid),
     content:
       "## Start with the essentials\nA good home kit covers cleaning, dressing and protecting minor wounds. Include sterile gauze, adhesive plasters, antiseptic solution, gloves and a digital thermometer.\n\n## Store it correctly\nKeep your kit in a cool, dry place that children cannot reach. Check expiry dates twice a year and replace anything that has been opened and used.\n\n## Know your limits\nA first-aid kit is not a substitute for medical care. For deep wounds, breathing difficulty or severe allergic reactions, seek urgent professional help.",
   },
@@ -630,6 +632,7 @@ const blogPosts = [
     title: "Generic vs Branded Medicines: What's the Difference?",
     excerpt:
       "Both can be safe and effective. Here is what the label, the active ingredient and the price actually tell you.",
+    coverImage: IMG(IMAGES.pills2),
     content:
       "## The active ingredient is what matters\nGeneric and branded medicines contain the same active ingredient and must meet the same quality standards. Brand names communicate a manufacturer; the generic name tells you the active ingredient.\n\n## Why prices differ\nBranded products may cost more due to research, marketing and brand reputation. Generics can offer the same clinical effect at a lower price.\n\n## Ask your pharmacist\nIf you are unsure, your pharmacist can help you understand your options and whether a switch is appropriate for you. Never change a prescription medicine without professional advice.",
   },
@@ -861,7 +864,7 @@ async function main() {
   for (const post of blogPosts) {
     await prisma.blogPost.upsert({
       where: { slug: post.slug },
-      update: { title: post.title },
+      update: { title: post.title, coverImage: post.coverImage },
       create: {
         ...post,
         isPublished: true,
@@ -890,25 +893,44 @@ async function main() {
     });
   }
 
-  // A couple of approved demo reviews (clearly demo content).
-  const reviewProduct = productBySku.get("EQ-BPM-001");
-  if (reviewProduct) {
+  // Approved demo reviews (clearly demo content).
+  const demoReviews = [
+    {
+      sku: "EQ-BPM-001",
+      rating: 5,
+      title: "Easy to use at home",
+      body: "Clear instructions and the readings match what my clinic recorded. (Demo review data.)",
+    },
+    {
+      sku: "VIT-C-1000-20",
+      rating: 5,
+      title: "Arrived the same day",
+      body: "Ordered in the morning and received it the same day in Nairobi. (Demo review data.)",
+    },
+    {
+      sku: "OTC-PARA-500-20",
+      rating: 4,
+      title: "Simple M-Pesa checkout",
+      body: "The M-Pesa prompt came through immediately and delivery was smooth. (Demo review data.)",
+    },
+  ];
+  for (const review of demoReviews) {
+    const reviewProduct = productBySku.get(review.sku);
+    if (!reviewProduct) continue;
     const existing = await prisma.review.findFirst({
       where: { productId: reviewProduct.id, name: "Demo Customer" },
     });
     if (!existing) {
-      await prisma.review.createMany({
-        data: [
-          {
-            productId: reviewProduct.id,
-            name: "Demo Customer",
-            rating: 5,
-            title: "Easy to use at home",
-            body: "Clear instructions and the readings match what my clinic recorded. (Demo review data.)",
-            isApproved: true,
-            userId: customer.id,
-          },
-        ],
+      await prisma.review.create({
+        data: {
+          productId: reviewProduct.id,
+          name: "Demo Customer",
+          rating: review.rating,
+          title: review.title,
+          body: review.body,
+          isApproved: true,
+          userId: customer.id,
+        },
       });
     }
   }

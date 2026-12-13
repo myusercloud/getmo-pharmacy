@@ -19,7 +19,7 @@ function Message({ state }: { state: AuthState }) {
       role="alert"
       className={
         isError
-          ? "flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700"
+          ? "animate-shake flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700"
           : "flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-700"
       }
     >

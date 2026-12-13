@@ -52,12 +52,12 @@ export function HeaderNav({
   const isStaff = user && user.role !== "CUSTOMER";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
-      <div className="container-page flex h-16 items-center gap-3">
+    <header className="sticky top-0 z-40 border-b border-ink-100/80 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/75">
+      <div className="container-page flex h-[4.5rem] items-center gap-3">
         <button
           type="button"
           onClick={() => setMobileOpen(true)}
-          className="-ml-1 rounded-lg p-2 text-ink-700 hover:bg-cream-100 lg:hidden"
+          className="-ml-1 rounded-full p-2.5 text-ink-700 transition hover:bg-cream-100 lg:hidden"
           aria-label="Open menu"
         >
           <Menu className="size-5" />
@@ -73,7 +73,7 @@ export function HeaderNav({
           <button
             type="button"
             onClick={() => setMobileSearch((v) => !v)}
-            className="rounded-lg p-2.5 text-ink-700 hover:bg-cream-100 md:hidden"
+            className="rounded-full p-2.5 text-ink-700 transition hover:bg-cream-100 md:hidden"
             aria-label="Search"
           >
             <Search className="size-5" />
@@ -83,7 +83,7 @@ export function HeaderNav({
             <div className="group relative hidden md:block">
               <button
                 type="button"
-                className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium text-ink-700 hover:bg-cream-100"
+                className="flex items-center gap-2 rounded-full px-2 py-2 text-sm font-medium text-ink-700 transition hover:bg-cream-100"
               >
                 <span className="flex size-7 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-800">
                   {user.name.slice(0, 1).toUpperCase()}
@@ -91,7 +91,7 @@ export function HeaderNav({
                 <span className="max-w-24 truncate">{user.name.split(" ")[0]}</span>
                 <ChevronDown className="size-3.5 text-ink-400" />
               </button>
-              <div className="invisible absolute right-0 top-full w-56 translate-y-1 rounded-xl border border-ink-100 bg-white p-1.5 opacity-0 shadow-lift transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              <div className="invisible absolute right-0 top-full w-60 origin-top-right scale-95 translate-y-1 rounded-2xl border border-ink-100 bg-white p-2 opacity-0 shadow-lift transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100">
                 <Link href="/account" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-cream-100">
                   <UserIcon className="size-4 text-ink-500" /> My account
                 </Link>
@@ -124,7 +124,7 @@ export function HeaderNav({
 
           <Link
             href="/account/wishlist"
-            className="hidden rounded-lg p-2.5 text-ink-700 hover:bg-cream-100 sm:block"
+            className="hidden rounded-full p-2.5 text-ink-700 transition hover:bg-cream-100 sm:block"
             aria-label="Wishlist"
           >
             <Heart className="size-5" />
@@ -132,7 +132,7 @@ export function HeaderNav({
 
           <Link
             href="/cart"
-            className="relative rounded-lg p-2.5 text-ink-700 hover:bg-cream-100"
+            className="relative rounded-full p-2.5 text-ink-700 transition hover:bg-cream-100"
             aria-label={`Cart (${cartCount} items)`}
           >
             <ShoppingBag className="size-5" />
@@ -152,8 +152,8 @@ export function HeaderNav({
       )}
 
       {/* Desktop navigation */}
-      <nav className="hidden border-t border-ink-100 lg:block">
-        <div className="container-page flex h-11 items-center gap-1 text-sm">
+      <nav className="hidden border-t border-ink-100/70 lg:block">
+        <div className="container-page flex h-12 items-center gap-1 text-sm">
           <div
             className="relative"
             onMouseEnter={() => setCatOpen(true)}
@@ -162,14 +162,14 @@ export function HeaderNav({
             <button
               type="button"
               onClick={() => setCatOpen((v) => !v)}
-              className="flex items-center gap-2 rounded-md px-3 py-1.5 font-semibold text-brand-800 hover:bg-brand-50"
+              className="flex items-center gap-2 rounded-full bg-brand-700 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-brand-800"
               aria-expanded={catOpen}
             >
               <LayoutGrid className="size-4" /> Shop by category
               <ChevronDown className={cn("size-3.5 transition-transform", catOpen && "rotate-180")} />
             </button>
             {catOpen && (
-              <div className="absolute left-0 top-full z-50 grid w-[640px] grid-cols-2 gap-1 rounded-xl border border-ink-100 bg-white p-3 shadow-lift">
+              <div className="dropdown-morph absolute left-0 top-full z-50 grid w-[660px] grid-cols-2 gap-1 rounded-2xl border border-ink-100 bg-white p-3 shadow-lift">
                 {categories.map((c) => (
                   <Link
                     key={c.id}
@@ -196,7 +196,7 @@ export function HeaderNav({
               key={l.href}
               href={l.href}
               className={cn(
-                "rounded-md px-3 py-1.5 font-medium text-ink-600 hover:bg-cream-100 hover:text-ink-900",
+                "relative rounded-full px-3 py-2 font-medium text-ink-600 transition hover:text-ink-900 after:absolute after:bottom-1 after:left-3 after:right-3 after:h-px after:origin-left after:scale-x-0 after:bg-brand-600 after:transition-transform hover:after:scale-x-100",
                 pathname === l.href && "text-brand-800",
               )}
             >
@@ -214,7 +214,7 @@ export function HeaderNav({
             onClick={closeAll}
             aria-hidden
           />
-          <div className="absolute left-0 top-0 flex h-full w-[86%] max-w-sm flex-col bg-white shadow-2xl">
+          <div className="absolute left-0 top-0 flex h-full w-[86%] max-w-sm flex-col rounded-r-3xl bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-ink-100 px-4 py-3">
               <Logo />
               <button

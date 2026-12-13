@@ -17,6 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { OrderStatusPoller } from "@/components/shop/order-status-poller";
+import { Confetti } from "@/components/ui/confetti";
 
 export const metadata: Metadata = {
   title: "Order confirmation",
@@ -51,7 +52,8 @@ export default async function OrderSuccessPage({
 
   return (
     <div className="container-page max-w-3xl py-10">
-      <div className="rounded-2xl border border-ink-100 bg-white p-6 sm:p-8">
+      <div className="relative overflow-hidden rounded-2xl border border-ink-100 bg-white p-6 sm:p-8">
+        {!isFailed && <Confetti />}
         <div className="flex items-start gap-4">
           <span
             className={cn(

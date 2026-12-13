@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import { toggleWishlistAction } from "@/actions/wishlist";
 import { cn } from "@/lib/utils";
+import { toast } from "@/lib/toast";
 
 export function WishlistButton({
   productId,
@@ -18,6 +19,7 @@ export function WishlistButton({
   label?: string;
 }) {
   const [active, setActive] = useState(initialActive);
+  const [popped, setPopped] = useState(false);
   const [requiresAuth, setRequiresAuth] = useState(false);
   const [pending, startTransition] = useTransition();
 
@@ -26,10 +28,23 @@ export function WishlistButton({
       const res = await toggleWishlistAction(productId);
       if (res.requiresAuth) {
         setRequiresAuth(true);
+        toast({
+          kind: "info",
+          title: "Sign in to save items",
+          description: "Create an account or sign in to use your wishlist.",
+        });
         setTimeout(() => setRequiresAuth(false), 5000);
         return;
       }
-      if (res.ok) setActive(!!res.active);
+      if (res.ok) {
+        setActive(!!res.active);
+        setPopped(true);
+        setTimeout(() => setPopped(false), 500);
+        toast({
+          kind: "success",
+          title: res.active ? "Saved to wishlist" : "Removed from wishlist",
+        });
+      }
     });
   }
 
@@ -42,14 +57,24 @@ export function WishlistButton({
         aria-pressed={active}
         aria-label={active ? "Remove from wishlist" : "Save to wishlist"}
         className={cn(
-          "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition",
+          "flex items-center gap-2 text-sm font-medium transition-all duration-200",
+          label
+            ? "rounded-lg border px-3 py-2"
+            : "size-9 justify-center rounded-full bg-white/95 shadow-sm ring-1 ring-ink-100 backdrop-blur hover:scale-105",
           active
             ? "border-brand-200 bg-brand-50 text-brand-700"
-            : "border-ink-200 bg-white text-ink-600 hover:border-brand-200 hover:text-brand-700",
-          label ? "" : "justify-center",
+            : label
+              ? "border-ink-200 bg-white text-ink-600 hover:border-brand-200 hover:text-brand-700"
+              : "text-ink-600 hover:text-brand-700",
         )}
       >
-        <Heart className={cn("size-4", active && "fill-brand-600 text-brand-600")} />
+        <Heart
+          className={cn(
+            "size-4 transition-colors",
+            active && "fill-brand-600 text-brand-600",
+            popped && "animate-heart",
+          )}
+        />
         {label && <span>{active ? "Saved" : label}</span>}
       </button>
       {requiresAuth && (

@@ -33,8 +33,10 @@ export async function SiteFooter() {
   const categories = allCategories.slice(0, 6);
 
   return (
-    <footer className="mt-20 bg-ink-900 text-ink-200">
-      <div className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
+    <footer className="relative mt-20 overflow-hidden bg-ink-950 text-ink-200">
+      <span className="organic-blob -left-24 top-0 size-80 bg-brand-700/30" />
+      <span className="organic-blob -right-24 top-32 size-72 bg-accent-400/10" style={{ animationDelay: "-7s" }} />
+      <div className="container-page relative z-10 grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
           <div className="rounded-xl bg-white/5 p-4">
             <Logo variant="light" />
@@ -137,7 +139,7 @@ export async function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="relative z-10 border-t border-white/10">
         <div className="container-page flex flex-col gap-3 py-5 text-xs text-ink-400 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
@@ -150,7 +152,7 @@ export async function SiteFooter() {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/10 bg-ink-950/40">
+      <div className="relative z-10 border-t border-white/10 bg-ink-950/40">
         <div className="container-page py-3 text-[11px] leading-relaxed text-ink-500">
           Health information on this website is for general education and is not a
           substitute for professional medical advice. Prescription-only medicines

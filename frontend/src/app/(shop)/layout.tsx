@@ -21,7 +21,7 @@ export default async function ShopLayout({
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="bg-brand-900 text-white">
+      <div className="bg-gradient-to-r from-brand-950 via-brand-900 to-ink-900 text-white">
         <div className="container-page flex h-9 items-center justify-between gap-4 text-[11px] sm:text-xs">
           <p className="flex items-center gap-1.5 truncate">
             <Truck className="size-3.5 shrink-0 text-accent-300" />
