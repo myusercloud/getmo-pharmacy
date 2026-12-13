@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/db";
 import { siteConfig } from "@/lib/site";
 
@@ -12,7 +13,7 @@ export type StoreSettings = {
   freeDeliveryThreshold: number;
 };
 
-export const getSettings = cache(async (): Promise<StoreSettings> => {
+const loadSettings = unstable_cache(async (): Promise<StoreSettings> => {
   try {
     const rows = await prisma.siteSetting.findMany();
     const map = new Map(rows.map((r) => [r.key, r.value]));
@@ -46,4 +47,6 @@ export const getSettings = cache(async (): Promise<StoreSettings> => {
       freeDeliveryThreshold: 5000,
     };
   }
-});
+}, ["site-settings"], { revalidate: 300, tags: ["site-settings"] });
+
+export const getSettings = cache(loadSettings);

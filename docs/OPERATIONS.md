@@ -50,6 +50,12 @@ npx --yes vercel deploy -p getmo-staging --prod --yes      # staging
 npx --yes vercel deploy -p getmo-production --prod --yes   # production
 ```
 
+## Performance notes
+- Vercel functions run in **fra1 (Frankfurt)** via `frontend/vercel.json`, co-located with the Neon databases (`eu-central-1`) — this removed a transatlantic round trip per query.
+- Navigation categories, site settings and homepage data are cached (`unstable_cache`) with tag invalidation from admin actions; shop/admin routes have loading skeletons.
+- `.github/workflows/keep-warm.yml` pings `/api/health` on both environments every 5 minutes so Neon does not autosuspend (free-tier cold starts are the main source of multi-second first requests).
+- For consistently fast first requests, upgrade Neon to an always-on compute plan or run a dedicated uptime monitor against `/api/health`.
+
 ## Automated E2E
 Playwright specs live in `frontend/tests/e2e`. Local: `npm run test:e2e` (starts the app and uses the seeded DB). CI: `.github/workflows/e2e.yml` spins up ephemeral PostgreSQL, migrates, seeds, builds and runs the suite. Run against hosted staging with `PLAYWRIGHT_BASE_URL=https://getmo-staging-flax.vercel.app npm run test:e2e` (creates test data in staging).
 

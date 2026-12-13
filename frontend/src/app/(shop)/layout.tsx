@@ -2,10 +2,10 @@ import { Truck, Phone } from "lucide-react";
 import { HeaderNav } from "@/components/shop/header-nav";
 import { SiteFooter } from "@/components/shop/site-footer";
 import { WhatsAppFloat } from "@/components/shop/whatsapp-float";
-import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { getCartCount } from "@/lib/cart";
 import { getSettings } from "@/lib/settings";
+import { getNavCategories } from "@/lib/nav";
 
 export default async function ShopLayout({
   children,
@@ -13,13 +13,7 @@ export default async function ShopLayout({
   children: React.ReactNode;
 }) {
   const [categories, user, cartCount, settings] = await Promise.all([
-    prisma.category
-      .findMany({
-        where: { isActive: true },
-        orderBy: [{ position: "asc" }, { name: "asc" }],
-        select: { id: true, name: true, slug: true },
-      })
-      .catch(() => []),
+    getNavCategories(),
     getCurrentUser(),
     getCartCount(),
     getSettings(),

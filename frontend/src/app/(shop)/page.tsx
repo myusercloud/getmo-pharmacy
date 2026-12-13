@@ -18,6 +18,8 @@ import {
   Truck,
   Upload,
 } from "lucide-react";
+import { unstable_cache } from "next/cache";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -31,54 +33,98 @@ const productInclude = {
   brand: { select: { name: true } },
 };
 
-export default async function HomePage() {
-  const [categories, featured, bestSellers, offers, posts, reviews] =
-    await Promise.all([
-      prisma.category.findMany({
-        where: { isActive: true },
-        orderBy: { position: "asc" },
-        take: 8,
-        select: { id: true, name: true, slug: true, image: true, description: true },
-      }),
-      prisma.product.findMany({
-        where: { isActive: true, deletedAt: null, isFeatured: true },
-        include: productInclude,
-        orderBy: { createdAt: "desc" },
-        take: 8,
-      }),
-      prisma.product.findMany({
-        where: { isActive: true, deletedAt: null, isBestSeller: true },
-        include: productInclude,
-        orderBy: { createdAt: "desc" },
-        take: 4,
-      }),
-      prisma.product.findMany({
-        where: {
-          isActive: true,
-          deletedAt: null,
-          compareAtPrice: { not: null },
-        },
-        include: productInclude,
-        orderBy: { updatedAt: "desc" },
-        take: 3,
-      }),
-      prisma.blogPost.findMany({
-        where: { isPublished: true },
-        orderBy: { publishedAt: "desc" },
-        take: 3,
-        select: { slug: true, title: true, excerpt: true, coverImage: true, author: true },
-      }),
-      prisma.review.findMany({
-        where: { isApproved: true },
-        orderBy: { createdAt: "desc" },
-        take: 3,
-        include: { product: { select: { name: true, slug: true } } },
-      }),
-    ]);
+type HomeProduct = Prisma.ProductGetPayload<{ include: typeof productInclude }>;
 
-  const featuredData = featured as unknown as ProductCardData[];
-  const offersData = offers as unknown as ProductCardData[];
-  const bestData = bestSellers as unknown as ProductCardData[];
+function toCard(p: HomeProduct): ProductCardData {
+  return {
+    id: p.id,
+    name: p.name,
+    slug: p.slug,
+    price: Number(p.price),
+    compareAtPrice: p.compareAtPrice ? Number(p.compareAtPrice) : null,
+    stockQuantity: p.stockQuantity,
+    requiresPrescription: p.requiresPrescription,
+    isFeatured: p.isFeatured,
+    isBestSeller: p.isBestSeller,
+    images: p.images.map((i) => ({ url: i.url, alt: i.alt })),
+    category: p.category,
+    brand: p.brand,
+  };
+}
+
+const loadHomeData = unstable_cache(
+  async () => {
+    const [categories, featured, bestSellers, offers, posts, reviews] =
+      await Promise.all([
+        prisma.category.findMany({
+          where: { isActive: true },
+          orderBy: { position: "asc" },
+          take: 8,
+          select: { id: true, name: true, slug: true, image: true, description: true },
+        }),
+        prisma.product.findMany({
+          where: { isActive: true, deletedAt: null, isFeatured: true },
+          include: productInclude,
+          orderBy: { createdAt: "desc" },
+          take: 8,
+        }),
+        prisma.product.findMany({
+          where: { isActive: true, deletedAt: null, isBestSeller: true },
+          include: productInclude,
+          orderBy: { createdAt: "desc" },
+          take: 4,
+        }),
+        prisma.product.findMany({
+          where: {
+            isActive: true,
+            deletedAt: null,
+            compareAtPrice: { not: null },
+          },
+          include: productInclude,
+          orderBy: { updatedAt: "desc" },
+          take: 3,
+        }),
+        prisma.blogPost.findMany({
+          where: { isPublished: true },
+          orderBy: { publishedAt: "desc" },
+          take: 3,
+          select: { slug: true, title: true, excerpt: true, coverImage: true, author: true },
+        }),
+        prisma.review.findMany({
+          where: { isApproved: true },
+          orderBy: { createdAt: "desc" },
+          take: 3,
+          select: {
+            id: true,
+            name: true,
+            rating: true,
+            title: true,
+            body: true,
+            product: { select: { name: true, slug: true } },
+          },
+        }),
+      ]);
+
+    return {
+      categories,
+      featured: featured.map(toCard),
+      bestSellers: bestSellers.map(toCard),
+      offers: offers.map(toCard),
+      posts,
+      reviews,
+    };
+  },
+  ["home-data"],
+  { revalidate: 60, tags: ["home"] },
+);
+
+export default async function HomePage() {
+  const { categories, featured, bestSellers, offers, posts, reviews } =
+    await loadHomeData();
+
+  const featuredData = featured;
+  const offersData = offers;
+  const bestData = bestSellers;
 
   return (
     <>

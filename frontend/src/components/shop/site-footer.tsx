@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/shop/logo";
 import { NewsletterForm } from "@/components/shop/newsletter-form";
-import { prisma } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
+import { getNavCategories } from "@/lib/nav";
 import { siteConfig, whatsappLink } from "@/lib/site";
 import { ShieldCheck } from "lucide-react";
 
@@ -26,17 +26,11 @@ const LinkedinIcon = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export async function SiteFooter() {
-  const [settings, categories] = await Promise.all([
+  const [settings, allCategories] = await Promise.all([
     getSettings(),
-    prisma.category
-      .findMany({
-        where: { isActive: true },
-        orderBy: { position: "asc" },
-        take: 6,
-        select: { name: true, slug: true },
-      })
-      .catch(() => []),
+    getNavCategories(),
   ]);
+  const categories = allCategories.slice(0, 6);
 
   return (
     <footer className="mt-20 bg-ink-900 text-ink-200">

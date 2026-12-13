@@ -1,0 +1,21 @@
+name: Keep warm
+
+on:
+  schedule:
+    # Keep Neon compute and serverless functions warm (GitHub may delay slightly).
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping health endpoints
+        run: |
+          for url in \
+            "https://getmo-staging-flax.vercel.app/api/health" \
+            "https://getmo-production.vercel.app/api/health"; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$url" || true)
+            echo "$url -> $code"
+          done

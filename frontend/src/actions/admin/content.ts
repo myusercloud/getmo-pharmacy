@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requirePermission } from "@/lib/auth";
 import { blogSchema, settingsSchema } from "@/lib/validations";
@@ -68,6 +68,7 @@ export async function saveBlogPostAction(
     entityId: id || null,
     metadata: { slug: d.slug },
   });
+  revalidateTag("home");
   revalidatePath("/admin/content");
   revalidatePath("/blog");
   revalidatePath(`/blog/${d.slug}`);
@@ -89,6 +90,7 @@ export async function toggleBlogPublishAction(id: string) {
     entity: "BlogPost",
     entityId: id,
   });
+  revalidateTag("home");
   revalidatePath("/admin/content");
   revalidatePath("/blog");
   return { ok: true, message: publish ? "Article published." : "Article unpublished." };
@@ -125,6 +127,7 @@ export async function updateSettingsAction(
     action: "settings.update",
     entity: "SiteSetting",
   });
+  revalidateTag("site-settings");
   revalidatePath("/admin/settings");
   revalidatePath("/", "layout");
   return { success: "Settings saved." };
@@ -142,6 +145,7 @@ export async function moderateReviewAction(reviewId: string, approve: boolean) {
     entity: "Review",
     entityId: reviewId,
   });
+  revalidateTag("home");
   revalidatePath("/admin/reviews");
   revalidatePath("/");
   return { ok: true, message: approve ? "Review approved." : "Review hidden." };

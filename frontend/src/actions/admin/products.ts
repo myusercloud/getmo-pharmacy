@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { requirePermission } from "@/lib/auth";
@@ -106,6 +106,7 @@ export async function createProductAction(
     entity: "Product",
     metadata: { slug: data.slug },
   });
+  revalidateTag("home");
   revalidatePath("/admin/products");
   revalidatePath("/products");
   revalidatePath("/");
@@ -189,6 +190,7 @@ export async function updateProductAction(
     entityId: id,
     metadata: { slug: data.slug },
   });
+  revalidateTag("home");
   revalidatePath("/admin/products");
   revalidatePath(`/products/${data.slug}`);
   revalidatePath("/products");
@@ -218,6 +220,7 @@ export async function archiveProductAction(productId: string) {
     entityId: productId,
     metadata: { slug: product.slug },
   });
+  revalidateTag("home");
   revalidatePath("/admin/products");
   revalidatePath("/products");
   revalidatePath(`/products/${product.slug}`);

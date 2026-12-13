@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { prisma } from "@/lib/db";
 import { requirePermission } from "@/lib/auth";
 import { brandSchema, categorySchema } from "@/lib/validations";
@@ -42,6 +42,8 @@ export async function createCategoryAction(
     entity: "Category",
     metadata: { slug: d.slug },
   });
+  revalidateTag("nav-categories");
+  revalidateTag("home");
   revalidatePath("/admin/categories");
   revalidatePath("/");
   return { success: "Category created." };
@@ -96,6 +98,8 @@ export async function toggleCategoryActiveAction(id: string) {
     entity: "Category",
     entityId: id,
   });
+  revalidateTag("nav-categories");
+  revalidateTag("home");
   revalidatePath("/admin/categories");
   revalidatePath("/");
   return { ok: true, message: "Category updated." };
@@ -171,6 +175,7 @@ export async function adjustStockAction(
     entityId: productId,
     metadata: { type, delta, newStock, reason },
   });
+  revalidateTag("home");
   revalidatePath("/admin/inventory");
   revalidatePath("/admin/products");
   return { success: `Stock updated to ${newStock}.` };
