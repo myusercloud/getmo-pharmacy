@@ -42,7 +42,7 @@ export default async function SearchPage({
         <SortSelect basePath="/search" />
       </div>
 
-      <div className="mt-7 flex gap-8">
+      <div className="mt-7 flex flex-col gap-4 lg:flex-row lg:gap-8">
         <ProductFilters facets={facets} basePath="/search" total={result.total} />
         <div className="min-w-0 flex-1">
           {result.products.length === 0 ? (

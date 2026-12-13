@@ -93,7 +93,7 @@ export default async function CategoryPage({
         <SortSelect basePath={`/categories/${slug}`} />
       </div>
 
-      <div className="mt-5 flex gap-8">
+      <div className="mt-5 flex flex-col gap-4 lg:flex-row lg:gap-8">
         <ProductFilters
           facets={facets}
           basePath={`/categories/${slug}`}

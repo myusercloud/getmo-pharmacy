@@ -61,7 +61,7 @@ export default async function ProductsPage({
         <SortSelect basePath="/products" />
       </div>
 
-      <div className="mt-7 flex gap-8">
+      <div className="mt-7 flex flex-col gap-4 lg:flex-row lg:gap-8">
         <ProductFilters facets={facets} basePath="/products" total={result.total} />
 
         <div className="min-w-0 flex-1">
