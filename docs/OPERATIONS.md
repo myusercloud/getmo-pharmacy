@@ -38,10 +38,14 @@ Owner: Vercel account `myusercloud` (team `myuserclouds-projects`). Hosted stora
 
 > Older deployments under a previous Vercel account are superseded. Use the URLs above.
 
-### Automatic branch deploys (requires one secret)
-A GitHub Actions workflow (`.github/workflows/deploy.yml` in the **`getmo-pharmacy`** repo) deploys on push to `staging` and `production`, applies Prisma migrations, then builds and deploys the `frontend/` folder.
+### Automatic branch deploys (Git-integrated)
+Both Vercel projects are connected to `github.com/myusercloud/getmo-pharmacy` with **Root Directory `frontend`**:
 
-It requires one repository secret: **`VERCEL_TOKEN`** (Vercel → Account Settings → Tokens). The org and project IDs are already configured. Until the token is added the workflow exits with a notice instead of failing. Alternatively, connect GitHub in the Vercel dashboard (Project → Settings → Git) and set the production branch to `production`.
+- push to **`staging`** → deploys `getmo-staging`
+- push to **`production`** → deploys `getmo-production`
+- other branches are skipped by each project's Ignore Command
+
+The Vercel build runs `npm run vercel-build`, which generates Prisma Client, applies `prisma migrate deploy` for production builds, then runs `next build`. No extra token or CLI deploy step is required. The separate `E2E (Playwright)` workflow only runs tests, and `Keep warm` pings `/api/health`.
 
 ### Manual deploy
 ```bash

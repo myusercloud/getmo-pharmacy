@@ -4,6 +4,7 @@ import { DEMO, login, open } from "./helpers";
 test.describe("admin console", () => {
   test("super admin can reach the core admin screens", async ({ page }) => {
     await login(page, DEMO.superAdmin.email, DEMO.superAdmin.password);
+    await open(page, "/admin");
     await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
     await expect(page.getByText("Total sales")).toBeVisible();
 

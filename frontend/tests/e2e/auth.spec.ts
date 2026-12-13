@@ -7,22 +7,25 @@ test.describe("authentication & role access", () => {
     await expect(page).toHaveURL(/\/login/);
   });
 
-  test("customer signs in and reaches their account", async ({ page }) => {
+  test("customer signs in and lands on the catalogue", async ({ page }) => {
     await login(page, DEMO.customer.email, DEMO.customer.password);
-    await expect(page).toHaveURL(/\/account/);
+    await expect(page).toHaveURL(/\/products/);
+    await open(page, "/account");
     await expect(page.getByRole("heading", { name: /Hello,/i })).toBeVisible();
   });
 
-  test("super admin reaches the dashboard and staff area", async ({ page }) => {
+  test("super admin signs in to the catalogue and can reach the dashboard", async ({ page }) => {
     await login(page, DEMO.superAdmin.email, DEMO.superAdmin.password);
-    await expect(page).toHaveURL(/\/admin$/);
+    await expect(page).toHaveURL(/\/products/);
+    await open(page, "/admin");
     await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Staff & roles" })).toBeVisible();
   });
 
   test("pharmacist has near-full admin access but no staff page", async ({ page }) => {
     await login(page, DEMO.pharmacist.email, DEMO.pharmacist.password);
-    await expect(page).toHaveURL(/\/admin$/);
+    await expect(page).toHaveURL(/\/products/);
+    await open(page, "/admin");
     await expect(page.getByRole("link", { name: "Site settings" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Staff & roles" })).toHaveCount(0);
 
