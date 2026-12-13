@@ -1,5 +1,10 @@
+const configuredName = process.env.NEXT_PUBLIC_SITE_NAME?.trim();
+
 export const siteConfig = {
-  name: process.env.NEXT_PUBLIC_SITE_NAME || "Getmo Pharmacy",
+  name:
+    !configuredName || /homecare/i.test(configuredName)
+      ? "Getmo Pharmacy"
+      : configuredName,
   description:
     "Getmo Pharmacy — genuine medicines, wellness essentials and pharmacy services delivered across Kenya. Upload prescriptions, order online, pay with M-Pesa.",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://getmohomecare.com",
