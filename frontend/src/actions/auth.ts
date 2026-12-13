@@ -2,6 +2,7 @@
 
 import { createHash, randomBytes } from "crypto";
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { prisma } from "@/lib/db";
 import {
@@ -99,6 +100,9 @@ export async function loginAction(
 
 export async function logoutAction() {
   await clearSessionCookie();
+  // Invalidate the client router cache so the storefront header re-renders as
+  // a guest immediately instead of showing the previous signed-in state.
+  revalidatePath("/", "layout");
   redirect("/");
 }
 

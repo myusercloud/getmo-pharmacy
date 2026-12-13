@@ -30,6 +30,19 @@ test.describe("authentication & role access", () => {
     await expect(page).toHaveURL(/\/admin$/);
   });
 
+  test("customer can sign out and the header becomes a guest", async ({ page }) => {
+    await login(page, DEMO.customer.email, DEMO.customer.password);
+    await open(page, "/account");
+    await page.getByRole("button", { name: /Sign out/i }).first().click();
+    await expect(page).toHaveURL(/\/$/);
+    const header = page.locator("header");
+    await expect(header.getByRole("link", { name: "Account" })).toBeVisible();
+    await expect(header.getByText("Demo")).toHaveCount(0);
+
+    await open(page, "/account");
+    await expect(page).toHaveURL(/\/login/);
+  });
+
   test("customer cannot access the admin portal", async ({ page }) => {
     await login(page, DEMO.customer.email, DEMO.customer.password);
     await open(page, "/admin");
