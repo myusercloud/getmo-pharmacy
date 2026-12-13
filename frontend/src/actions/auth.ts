@@ -103,7 +103,7 @@ export async function logoutAction() {
   // Invalidate the client router cache so the storefront header re-renders as
   // a guest immediately instead of showing the previous signed-in state.
   revalidatePath("/", "layout");
-  redirect("/");
+  redirect("/login?signedout=1");
 }
 
 export async function forgotPasswordAction(

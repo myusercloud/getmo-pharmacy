@@ -34,7 +34,12 @@ test.describe("authentication & role access", () => {
     await login(page, DEMO.customer.email, DEMO.customer.password);
     await open(page, "/account");
     await page.getByRole("button", { name: /Sign out/i }).first().click();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/login/);
+    await expect(page.getByText(/You have been signed out/i)).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /Continue to storefront/i }),
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /Back to storefront/i })).toBeVisible();
     const header = page.locator("header");
     await expect(header.getByRole("link", { name: "Account" })).toBeVisible();
     await expect(header.getByText("Demo")).toHaveCount(0);
