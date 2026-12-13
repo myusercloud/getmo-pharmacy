@@ -4,7 +4,13 @@ import { useActionState } from "react";
 import { ArrowRight } from "lucide-react";
 import { subscribeAction, type NewsletterState } from "@/actions/newsletter";
 
-export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export function NewsletterForm({
+  tone = "dark",
+  ctaLabel = "Join",
+}: {
+  tone?: "dark" | "light";
+  ctaLabel?: string;
+}) {
   const [state, action, pending] = useActionState<NewsletterState, FormData>(
     subscribeAction,
     null,
@@ -33,7 +39,7 @@ export function NewsletterForm({ tone = "dark" }: { tone?: "dark" | "light" }) {
           disabled={pending}
           className="flex h-11 shrink-0 items-center gap-1.5 rounded-lg bg-accent-400 px-4 text-sm font-semibold text-ink-950 transition hover:bg-accent-300 disabled:opacity-60"
         >
-          {pending ? "…" : "Join"}
+          {pending ? "…" : ctaLabel}
           <ArrowRight className="size-4" />
         </button>
       </div>

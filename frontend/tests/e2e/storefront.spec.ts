@@ -4,7 +4,9 @@ import { addToCart, open } from "./helpers";
 test.describe("storefront", () => {
   test("homepage renders the hero and catalogue sections", async ({ page }) => {
     await open(page, "/");
-    await expect(page.getByRole("heading", { name: /Your health,/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /Your area neighbourhood pharmacy/i }),
+    ).toBeVisible();
     await expect(page.getByText(/Shop by category/i).first()).toBeVisible();
     await expect(page.getByText(/Featured products/i).first()).toBeVisible();
   });
