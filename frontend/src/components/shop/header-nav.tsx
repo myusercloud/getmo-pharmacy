@@ -52,6 +52,7 @@ export function HeaderNav({
   const isStaff = user && user.role !== "CUSTOMER";
 
   return (
+    <>
     <header className="sticky top-0 z-40 border-b border-ink-100/80 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/75">
       <div className="container-page flex h-[4.5rem] items-center gap-3">
         <button
@@ -205,6 +206,7 @@ export function HeaderNav({
           ))}
         </div>
       </nav>
+    </header>
 
       {/* Mobile drawer */}
       {mobileOpen && (
@@ -273,7 +275,10 @@ export function HeaderNav({
 
               <p className="eyebrow mb-2 mt-5">Explore</p>
               <div className="space-y-0.5">
-                {[{ href: "/products", label: "Shop all products" }, ...navLinks].map((l) => (
+                {[
+                  { href: "/products", label: "Shop all products" },
+                  ...navLinks.filter((l) => l.href !== "/products"),
+                ].map((l) => (
                   <Link
                     key={l.href}
                     href={l.href}
@@ -298,6 +303,6 @@ export function HeaderNav({
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
