@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { LoginForm } from "@/components/auth/auth-forms";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, isStaff } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -19,7 +19,11 @@ export default async function LoginPage({
   const user = await getCurrentUser();
   if (user) {
     const safeNext = next?.startsWith("/") && !next.startsWith("//") ? next : null;
-    if (safeNext && !safeNext.startsWith("/account")) redirect(safeNext);
+    const nextAllowed =
+      safeNext &&
+      !safeNext.startsWith("/account") &&
+      (!safeNext.startsWith("/admin") || isStaff(user.role));
+    if (nextAllowed) redirect(safeNext!);
     redirect("/products");
   }
 

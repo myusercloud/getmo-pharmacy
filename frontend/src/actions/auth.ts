@@ -8,6 +8,7 @@ import { prisma } from "@/lib/db";
 import {
   clearSessionCookie,
   hashPassword,
+  isStaff,
   setSessionCookie,
   verifyPassword,
 } from "@/lib/auth";
@@ -94,8 +95,13 @@ export async function loginAction(
 
   const next = safeNext(parsed.data.next);
   // Default destination is the catalogue. Only honour an explicit, safe
-  // continuation path; never bounce sign-ins straight to the account page.
-  if (next && !next.startsWith("/account")) redirect(next);
+  // continuation path; never bounce sign-ins straight to the account page,
+  // and never send a customer to an admin path.
+  const nextAllowed =
+    next &&
+    !next.startsWith("/account") &&
+    (!next.startsWith("/admin") || isStaff(user.role));
+  if (nextAllowed) redirect(next!);
   redirect("/products");
 }
 
