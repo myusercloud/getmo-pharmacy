@@ -16,7 +16,7 @@ export const DEMO = {
   },
 } as const;
 
-export const FIXTURE_IMAGE = path.join(process.cwd(), "public", "favicon.png");
+export const FIXTURE_IMAGE = path.join(process.cwd(), "public", "brand", "getmo-mark.png");
 
 export function uniqueEmail(prefix = "e2e") {
   return `${prefix}+${Date.now()}-${Math.random().toString(36).slice(2, 7)}@example.test`;
