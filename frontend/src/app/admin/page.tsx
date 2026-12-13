@@ -108,21 +108,21 @@ export default async function AdminDashboard() {
         }
       />
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Total sales" value={formatKES(totalSales)} hint="Paid orders" icon={<Banknote className="size-4" />} tone="success" />
         <StatCard label="Today's sales" value={formatKES(todaySales)} hint="Paid today" icon={<TrendingUp className="size-4" />} tone="brand" />
         <StatCard label="Total orders" value={totalOrders} hint={`${pendingOrders} pending`} icon={<ShoppingCart className="size-4" />} />
         <StatCard label="Customers" value={customerCount} hint="Registered accounts" icon={<Users className="size-4" />} />
       </div>
 
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard label="Processing" value={processing} hint="Confirmed & in progress" icon={<Package className="size-4" />} tone="brand" />
         <StatCard label="Completed" value={completed} hint="Delivered" icon={<Package className="size-4" />} tone="success" />
         <StatCard label="Pending payments" value={pendingPayments} hint="Awaiting confirmation" icon={<Clock className="size-4" />} tone="warning" />
         <StatCard label="Cancelled" value={cancelled} hint="Cancelled orders" icon={<AlertTriangle className="size-4" />} tone="danger" />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
         <section className="rounded-xl border border-ink-100 bg-white p-5 xl:col-span-2">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-ink-900">Sales — last 7 days</h2>
@@ -151,7 +151,7 @@ export default async function AdminDashboard() {
         </section>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <section>
           <div className="mb-3 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-ink-900">Recent orders</h2>

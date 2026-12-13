@@ -32,7 +32,7 @@ export default async function InventoryPage() {
         <StatCard label="Out of stock" value={out.length} icon={<PackageX className="size-4" />} tone="danger" />
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <h2 className="mb-2 text-sm font-semibold text-ink-900">Stock levels</h2>
           <TableShell>

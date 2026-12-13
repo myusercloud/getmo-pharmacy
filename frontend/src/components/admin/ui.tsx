@@ -91,7 +91,7 @@ export function Td({ children, className }: { children?: ReactNode; className?: 
 
 export function TableShell({ children }: { children: ReactNode }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-ink-100 bg-white">
+    <div className="min-w-0 overflow-x-auto rounded-xl border border-ink-100 bg-white">
       <table className="w-full min-w-[640px] border-collapse">{children}</table>
     </div>
   );

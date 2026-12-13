@@ -52,7 +52,7 @@ export default async function AdminOrderDetailPage({
         <Badge variant="default">{order.paymentMethod.replaceAll("_", " ")}</Badge>
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <section className="rounded-xl border border-ink-100 bg-white">
             <h2 className="border-b border-ink-100 px-4 py-3 text-sm font-semibold text-ink-900">Items</h2>

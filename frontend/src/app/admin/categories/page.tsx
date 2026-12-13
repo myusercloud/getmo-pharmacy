@@ -29,7 +29,7 @@ export default async function CategoriesPage() {
     <div>
       <PageHeader title="Categories & brands" description="Organise the catalogue and manage navigation." />
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
           <section>
             <h2 className="mb-2 text-sm font-semibold text-ink-900">Categories ({categories.length})</h2>

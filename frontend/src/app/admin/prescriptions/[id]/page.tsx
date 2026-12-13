@@ -39,7 +39,7 @@ export default async function AdminPrescriptionDetailPage({
         actions={<Badge variant={PRESCRIPTION_STATUS_META[prescription.status]?.variant ?? "default"}>{PRESCRIPTION_STATUS_META[prescription.status]?.label ?? prescription.status}</Badge>}
       />
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <div className="rounded-xl border border-ink-100 bg-white p-4">
             <div className="mb-3 flex items-center justify-between">

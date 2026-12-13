@@ -54,7 +54,7 @@ export default async function CustomerDetailPage({
         <div className="rounded-xl border border-ink-100 bg-white p-4"><p className="text-xs text-ink-500">Joined</p><p className="mt-1 text-sm font-medium">{formatDate(customer.createdAt)}</p></div>
       </div>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <h2 className="mb-2 text-sm font-semibold text-ink-900">Orders</h2>
           <TableShell>

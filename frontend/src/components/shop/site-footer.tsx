@@ -33,7 +33,7 @@ export async function SiteFooter() {
   const categories = allCategories.slice(0, 6);
 
   return (
-    <footer className="relative mt-12 overflow-hidden bg-ink-950 text-ink-200 sm:mt-20">
+    <footer className="relative mt-12 overflow-hidden bg-ink-950 pb-16 text-ink-200 sm:mt-20 lg:pb-0">
       <span className="organic-blob -left-24 top-0 size-80 bg-brand-700/30" />
       <span className="organic-blob -right-24 top-32 size-72 bg-accent-400/10" style={{ animationDelay: "-7s" }} />
       <div className="container-page relative z-10 grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-14 lg:grid-cols-5 lg:gap-10">

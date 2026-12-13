@@ -27,7 +27,7 @@ export default async function ContentPage({
         actions={<Link href="/blog" className="rounded-lg border border-ink-200 px-3 py-2 text-xs font-semibold text-ink-700 hover:bg-cream-100">View blog</Link>}
       />
 
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <TableShell>
             <thead className="border-b border-ink-100 bg-cream-50">

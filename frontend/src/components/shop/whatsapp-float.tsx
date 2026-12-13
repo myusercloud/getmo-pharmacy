@@ -9,7 +9,7 @@ export function WhatsAppFloat() {
       )}
       target="_blank"
       rel="noopener noreferrer"
-      className="group fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-[#1f8f5f] px-4 py-3 text-sm font-semibold text-white shadow-lift transition hover:bg-[#177a50] sm:bottom-6 sm:right-6"
+      className="group fixed bottom-6 right-6 z-30 hidden items-center gap-2 rounded-full bg-[#1f8f5f] px-4 py-3 text-sm font-semibold text-white shadow-lift transition hover:bg-[#177a50] lg:flex"
       aria-label="Chat with a pharmacist on WhatsApp"
     >
       <MessageCircle className="size-5" />

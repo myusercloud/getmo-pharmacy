@@ -2,6 +2,7 @@ import { Truck, Phone } from "lucide-react";
 import { HeaderNav } from "@/components/shop/header-nav";
 import { SiteFooter } from "@/components/shop/site-footer";
 import { WhatsAppFloat } from "@/components/shop/whatsapp-float";
+import { MobileTabBar } from "@/components/shop/mobile-tab-bar";
 import { getCurrentUser } from "@/lib/auth";
 import { getCartCount } from "@/lib/cart";
 import { getSettings } from "@/lib/settings";
@@ -45,6 +46,7 @@ export default async function ShopLayout({
       <main id="main" className="flex-1">{children}</main>
       <SiteFooter />
       <WhatsAppFloat />
+      <MobileTabBar cartCount={cartCount} signedIn={!!user} />
     </div>
   );
 }

@@ -18,7 +18,7 @@ export default async function CouponsPage() {
   return (
     <div>
       <PageHeader title="Coupons & promotions" description="Create and manage promotional codes." />
-      <div className="grid gap-6 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2">
           <TableShell>
             <thead className="border-b border-ink-100 bg-cream-50">
