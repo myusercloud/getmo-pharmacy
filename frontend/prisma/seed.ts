@@ -689,14 +689,14 @@ async function main() {
   const staffUsers = [
     {
       name: "Getmo Super Admin",
-      email: "superadmin@getmohomecare.local",
+      email: "superadmin@getmopharmacy.local",
       phone: "0723015506",
       role: "SUPER_ADMIN" as Role,
       passwordHash: passwordHashes.superAdmin,
     },
     {
       name: "Dr. Amara Pharmacist",
-      email: "pharmacist@getmohomecare.local",
+      email: "pharmacist@getmopharmacy.local",
       phone: "0723015507",
       role: "PHARMACIST" as Role,
       passwordHash: passwordHashes.pharmacist,
@@ -707,7 +707,7 @@ async function main() {
   await prisma.user.deleteMany({
     where: {
       email: {
-        in: ["orders@getmohomecare.local", "inventory@getmohomecare.local"],
+        in: ["orders@getmopharmacy.local", "inventory@getmopharmacy.local"],
       },
     },
   });
@@ -881,7 +881,7 @@ async function main() {
       "Free delivery on orders over KSh 5,000 — same-day dispatch within Nairobi.",
     whatsapp: "254723015506",
     supportPhone: "+254723015506",
-    supportEmail: "info@getmohomecareservices.co.ke",
+    supportEmail: "info@getmopharmacy.co.ke",
     deliveryFee: 300,
     freeDeliveryThreshold: 5000,
   };
@@ -1064,8 +1064,8 @@ async function main() {
 
   console.log("\nSeed complete.");
   console.log("Demo accounts (development/staging only):");
-  console.log("  SUPER_ADMIN  superadmin@getmohomecare.local  /  Admin@12345");
-  console.log("  PHARMACIST   pharmacist@getmohomecare.local  /  Pharmacy@12345");
+  console.log("  SUPER_ADMIN  superadmin@getmopharmacy.local  /  Admin@12345");
+  console.log("  PHARMACIST   pharmacist@getmopharmacy.local  /  Pharmacy@12345");
   console.log("  CUSTOMER     customer@example.com            /  Customer@12345");
   console.log(`Coupon: ${coupon.code}`);
 }

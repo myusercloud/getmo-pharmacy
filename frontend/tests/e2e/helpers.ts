@@ -3,11 +3,11 @@ import { expect, type Page } from "@playwright/test";
 
 export const DEMO = {
   superAdmin: {
-    email: "superadmin@getmohomecare.local",
+    email: "superadmin@getmopharmacy.local",
     password: "Admin@12345",
   },
   pharmacist: {
-    email: "pharmacist@getmohomecare.local",
+    email: "pharmacist@getmopharmacy.local",
     password: "Pharmacy@12345",
   },
   customer: {

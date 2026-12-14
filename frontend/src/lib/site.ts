@@ -1,16 +1,10 @@
-const configuredName = process.env.NEXT_PUBLIC_SITE_NAME?.trim();
-
 export const siteConfig = {
-  name:
-    !configuredName || /homecare/i.test(configuredName)
-      ? "Getmo Pharmacy"
-      : configuredName,
+  name: "Getmo Pharmacy",
   description:
     "Getmo Pharmacy — genuine medicines, wellness essentials and pharmacy services delivered across Kenya. Upload prescriptions, order online, pay with M-Pesa.",
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://getmohomecare.com",
+  url: process.env.NEXT_PUBLIC_APP_URL || "https://getmopharmacy.com",
   supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || "+254723015506",
-  supportEmail:
-    process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "info@getmohomecareservices.co.ke",
+  supportEmail: "info@getmopharmacy.co.ke",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "254723015506",
   address: {
     locality: "Nairobi",

@@ -22,8 +22,8 @@ The root `package.json` delegates to the `frontend` workspace.
 ## Demo accounts (development seed)
 | Role | Email | Password |
 |---|---|---|
-| Super Admin | `superadmin@getmohomecare.local` | `Admin@12345` |
-| Pharmacist | `pharmacist@getmohomecare.local` | `Pharmacy@12345` |
+| Super Admin | `superadmin@getmopharmacy.local` | `Admin@12345` |
+| Pharmacist | `pharmacist@getmopharmacy.local` | `Pharmacy@12345` |
 | Customer | `customer@example.com` | `Customer@12345` |
 
 ## Live environments (Vercel)

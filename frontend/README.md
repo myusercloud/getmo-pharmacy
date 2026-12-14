@@ -128,10 +128,10 @@ npm run dev          # http://localhost:3000
 
 | Role | Email | Password |
 |---|---|---|
-| Super Admin | `superadmin@getmohomecare.local` | `Admin@12345` |
-| Pharmacist | `pharmacist@getmohomecare.local` | `Pharmacy@12345` |
-| Order Manager | `orders@getmohomecare.local` | `Orders@12345` |
-| Inventory Manager | `inventory@getmohomecare.local` | `Stock@12345` |
+| Super Admin | `superadmin@getmopharmacy.local` | `Admin@12345` |
+| Pharmacist | `pharmacist@getmopharmacy.local` | `Pharmacy@12345` |
+| Order Manager | `orders@getmopharmacy.local` | `Orders@12345` |
+| Inventory Manager | `inventory@getmopharmacy.local` | `Stock@12345` |
 | Customer | `customer@example.com` | `Customer@12345` |
 
 > The seed refuses to run when `NODE_ENV=production` unless `ALLOW_DEMO_SEED=true` is explicitly set. **Never** enable demo accounts in production.
